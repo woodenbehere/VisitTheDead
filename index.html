@@ -558,10 +558,11 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
       <button class="link-btn" id="changePinBtn">Set a PIN</button>
       <button class="link-btn" id="clearHistBtn" style="color:var(--rose)">Clear history</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <input type="file" id="lovedFile" accept=".json,application/json" hidden>
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v13</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v14</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -699,6 +700,26 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
   </div>
 </div>
 
+<div class="overlay" id="shareLOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="shareLTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><h3 id="shareLTitle">Share loved ones</h3><button class="close" id="shareLClose" aria-label="Close">×</button></div>
+    <p class="meta" style="margin:0 0 8px">Makes a file with only their names, dates, cemeteries, exact graves and grave notes, for family who use Visit the Dead. Your visits, prayers, visit photos and notes, and reflections stay private.</p>
+    <div class="intent-row"><span class="label">Who to share</span><button class="link-btn" id="shareLAll">Select all</button></div>
+    <ul class="check-list" id="shareLWho"></ul>
+    <label class="check-list" style="display:flex;align-items:center;gap:12px;min-height:50px;margin-top:10px;font-family:var(--f-ui);font-size:15px;cursor:pointer"><input type="checkbox" id="shareLPhotos" checked style="width:22px;height:22px;accent-color:var(--rose)">Include headstone photos</label>
+    <div class="row"><button class="btn" id="shareLCancel">Cancel</button><button class="btn primary" id="shareLGo">Share file</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="impLOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="impLTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><h3 id="impLTitle">Add loved ones</h3><button class="close" id="impLClose" aria-label="Close">×</button></div>
+    <p class="meta" id="impLMeta" style="margin:0 0 8px"></p>
+    <ul class="check-list" id="impLWho"></ul>
+    <div class="row"><button class="btn" id="impLCancel">Cancel</button><button class="btn primary" id="impLGo">Add them</button></div>
+  </div>
+</div>
+
 <div class="overlay" id="memOverlay" hidden style="z-index:40">
   <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="memTitle">
     <div class="sheet-head" style="top:0;padding-top:0"><h3 id="memTitle">Memories of this visit</h3><button class="close" id="memClose" aria-label="Close">×</button></div>
@@ -801,7 +822,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="13";
+const APP_VERSION="14";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -968,6 +989,8 @@ function drawLoved(){
         ${meta?`<span class="lo-meta" style="display:block">${esc(meta)}</span>`:""}${where?`<span class="lo-meta" style="display:block">${esc(where)}</span>`:""}
         <span class="lo-last" style="display:block">${lv?`Last visit ${ago(lv.day)} · ${n} ${n===1?"visit":"visits"}`:"Not visited yet"}</span></span><span class="lo-chev" aria-hidden="true">›</span></button></li>`}).join("")}</ul>`
     :`<p class="empty-state">Add the people you pray for: where they rest, the exact grave, and a photo of the headstone. Then you can walk straight to the stone, pray for them, and keep the memory of each visit.</p>`}`;
+  $("lovedCard").insertAdjacentHTML("beforeend",`<div class="link-row" style="margin-top:10px">${L.length?`<button class="link-btn" id="shareLBtn">Share loved ones with family</button>`:""}<button class="link-btn" id="impLBtn">Add from a family file</button></div>`);
+  if($("shareLBtn"))$("shareLBtn").onclick=openShareLoved;$("impLBtn").onclick=()=>$("lovedFile").click();
   $("addLovedBtn").onclick=()=>openEdit(null);
   $("lovedCard").querySelectorAll(".lo-btn").forEach(b=>b.onclick=()=>openLo(b.dataset.id));
   hydrate($("lovedCard"));
@@ -1859,7 +1882,7 @@ function hide(id){$(id).hidden=true}
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target!==o)return;
   if(o.id==="badgeOverlay")badgeQueue=[];if(o.id==="findOverlay"){closeFind();return}if(o.id==="editOverlay"){closeEdit();return}if(o.id==="memOverlay"){closeMem();return}o.hidden=true}));
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;setPop(false);badgeQueue=[];if(!$("findOverlay").hidden)closeFind();if(!$("editOverlay").hidden)stopPinWatch();
-  for(const id of ["photoOverlay","badgeOverlay","memOverlay","confirmOverlay","reflOverlay","markOverlay","calDayOverlay","installOverlay","editOverlay","findOverlay","prayOverlay","loOverlay"])if(!$(id).hidden){if(id==="memOverlay")closeMem();else hide(id);break}});
+  for(const id of ["photoOverlay","badgeOverlay","shareLOverlay","impLOverlay","memOverlay","confirmOverlay","reflOverlay","markOverlay","calDayOverlay","installOverlay","editOverlay","findOverlay","prayOverlay","loOverlay"])if(!$(id).hidden){if(id==="memOverlay")closeMem();else hide(id);break}});
 let toastT;
 function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
 function fall(n,cls,colors){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -1880,6 +1903,70 @@ applyTheme();
 
 /* ---------- backup / restore (photos included) ---------- */
 const blobToData=b=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(b)});
+function saveFile(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+
+/* ---------- share loved ones with family: a separate file with only the people, no visits or prayers ---------- */
+const LOVED_FIELDS=["name","sex","relation","born","died","cemetery","plot","notes","lat","lng","acc"];
+function openShareLoved(){
+  $("shareLWho").innerHTML=sortedLoved().map(l=>`<li><label><input type="checkbox" value="${l.id}" checked><span>${esc(l.name)}<small>${esc([l.relation,lifeSpan(l),l.cemetery,hasPin(l)?"grave pinned":""].filter(Boolean).join(" · "))}</small></span></label></li>`).join("");
+  $("shareLAll").textContent="Select none";show("shareLOverlay")}
+$("shareLAll").onclick=()=>{const b=[...$("shareLWho").querySelectorAll("input")],all=b.every(x=>x.checked);b.forEach(x=>x.checked=!all);$("shareLAll").textContent=all?"Select all":"Select none"};
+$("shareLClose").onclick=$("shareLCancel").onclick=()=>hide("shareLOverlay");
+$("shareLGo").onclick=async()=>{
+  const ids=[...$("shareLWho").querySelectorAll("input:checked")].map(b=>b.value);if(!ids.length){toast("Choose at least one person");return}
+  const withPhotos=$("shareLPhotos").checked,people=[];
+  for(const id of ids){const l=lovedById(id);if(!l)continue;const o={};for(const k of LOVED_FIELDS)if(l[k]!==undefined&&l[k]!=="")o[k]=l[k];
+    if(withPhotos&&l.photo){try{const b=await PH.get("h:"+l.id);if(b)o.photo=await blobToData(b)}catch(e){}}
+    people.push(o)}
+  const name=people.length===1?`${people[0].name.replace(/[^\w\s-]/g,"").trim().replace(/\s+/g,"-")}-visit-the-dead.json`:`loved-ones-visit-the-dead-${todayK()}.json`;
+  const blob=new Blob([JSON.stringify({app:"visit-the-dead-loved-ones",v:1,shared:new Date().toISOString(),loved:people})],{type:"application/json"});
+  hide("shareLOverlay");
+  try{const file=new File([blob],name,{type:"application/json"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Loved ones for Visit the Dead",text:"Open Visit the Dead, tap “Add from a family file” under Your Loved Ones, and choose this file."});return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  saveFile(blob,name);toast("Saved to your downloads. Send it to family by text or email.")};
+
+/* ---------- add loved ones from a family file (or the people in someone's full backup) ---------- */
+let impPeople=[];
+const sameName=(a,b)=>String(a).trim().toLowerCase().replace(/\s+/g," ")===String(b).trim().toLowerCase().replace(/\s+/g," ");
+function findSame(p){return state.loved.find(l=>sameName(l.name,p.name)&&((!l.died||!p.died||l.died===p.died))||
+  (hasPin(l)&&typeof p.lat==="number"&&distM(l.lat,l.lng,p.lat,p.lng)<3&&sameName(l.name.split(" ").pop(),String(p.name).split(" ").pop())))}
+const FILL_NAMES={pin:"grave pin",photo:"headstone photo",cemetery:"cemetery",plot:"plot",born:"birth date",died:"date of death"};
+const validDay=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"");
+const filePin=p=>typeof p.lat==="number"&&typeof p.lng==="number"&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180;
+function fillsFor(l,p){const f=[];if(!hasPin(l)&&filePin(p))f.push("pin");if(!l.photo&&typeof p.photo==="string"&&p.photo.startsWith("data:image/"))f.push("photo");
+  for(const k of ["cemetery","plot"])if(!l[k]&&p[k])f.push(k);for(const k of ["born","died"])if(!l[k]&&validDay(p[k]))f.push(k);return f}
+function openImpLoved(people,fromBackup){
+  impPeople=people.filter(p=>p&&p.name).map(p=>{const dup=findSame(p);return{p,dup,fill:dup?fillsFor(dup,p):[]}});
+  if(!impPeople.length){toast("There’s no one in that file to add");return}
+  const n=impPeople.filter(x=>!x.dup||x.fill.length).length;
+  $("impLMeta").textContent=(fromBackup?"This is a full backup. Only the people in it can be added here; your own visits and prayers aren’t touched. ":"")+(n?"Choose who to add. For anyone already in your list, only details you’re missing are filled in; nothing of yours is changed.":"Everyone in this file is already in your list, with nothing new to add.");
+  $("impLWho").innerHTML=impPeople.map(({p,dup,fill},i)=>`<li><label${dup&&!fill.length?' style="opacity:.6"':""}><input type="checkbox" value="${i}"${dup&&!fill.length?" disabled":" checked"}><span>${esc(p.name)}<small>${dup?(fill.length?`Already in your list · adds the ${fill.map(f=>FILL_NAMES[f]).join(", ")}`:"Already in your list"):esc([p.relation,lifeSpan(p),p.cemetery,typeof p.lat==="number"?"grave pinned":"",p.photo?"headstone photo":""].filter(Boolean).join(" · "))}</small></span></label></li>`).join("");
+  $("impLGo").disabled=!n;show("impLOverlay")}
+$("impLClose").onclick=$("impLCancel").onclick=()=>hide("impLOverlay");
+$("impLGo").onclick=async()=>{
+  const sel=[...$("impLWho").querySelectorAll("input:checked")].map(b=>impPeople[+b.value]);if(!sel.length){toast("Choose at least one person");return}
+  hide("impLOverlay");let added=0,filled=0;
+  for(const {p,dup,fill} of sel.filter(x=>x.dup)){   // already in the list: fill in only what's missing
+    for(const f of fill){if(f==="pin"){dup.lat=p.lat;dup.lng=p.lng;dup.acc=+p.acc||0;dup.pinnedAt=new Date().toISOString()}
+      else if(f==="photo"){try{const b=await (await fetch(p.photo)).blob();await PH.put("h:"+dup.id,b);dup.photo=true}catch(e){}}
+      else dup[f]=String(p[f]).slice(0,200)}
+    if(fill.length)filled++}
+  const pick=sel.filter(x=>!x.dup).map(x=>x.p);
+  for(const p of pick){const l={id:uidGen(),createdAt:new Date().toISOString(),photo:false,name:String(p.name).slice(0,120),sex:p.sex==="f"?"f":"m",relation:p.relation||"Other",
+      born:/^\d{4}-\d{2}-\d{2}$/.test(p.born||"")?p.born:"",died:/^\d{4}-\d{2}-\d{2}$/.test(p.died||"")?p.died:"",cemetery:String(p.cemetery||"").slice(0,200),plot:String(p.plot||"").slice(0,200),notes:String(p.notes||"").slice(0,4000)};
+    if(typeof p.lat==="number"&&typeof p.lng==="number"&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180){l.lat=p.lat;l.lng=p.lng;l.acc=+p.acc||0;l.pinnedAt=new Date().toISOString()}
+    if(typeof p.photo==="string"&&p.photo.startsWith("data:image/")){try{const b=await (await fetch(p.photo)).blob();await PH.put("h:"+l.id,b);l.photo=true}catch(e){}}
+    state.loved.push(l);added++}
+  save();if(mainMap)mainMap._fitted=0;render();evalBadges(true);toast([added?(added===1?`${pick[0].name} added`:`${added} loved ones added`):"",filled?`${filled} updated`:""].filter(Boolean).join(" · "))};
+function readJson(f,cb){const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(e){}cb(d)};r.readAsText(f)}
+$("lovedFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  readJson(f,d=>{
+    if(d&&d.app==="visit-the-dead-loved-ones"&&Array.isArray(d.loved))return openImpLoved(d.loved,false);
+    if(d&&d.state&&Array.isArray(d.state.loved)){   // a full backup: offer only its people, with their headstone photos
+      const ph=d.photos||{};return openImpLoved(d.state.loved.map(l=>Object.assign({},l,{photo:l.photo?ph["h:"+l.id]:undefined})),true)}
+    toast("That file isn’t a Visit the Dead loved-ones file")})};
 $("exportBtn").onclick=async()=>{toast("Preparing your backup…");
   const photos={};try{for(const k of await PH.keys()){const b=await PH.get(k);if(b){const d=await blobToData(b);if(d)photos[k]=d}}}catch(e){}
   const blob=new Blob([JSON.stringify({app:"visit-the-dead",state,photos})],{type:"application/json"});
@@ -1889,11 +1976,14 @@ $("exportBtn").onclick=async()=>{toast("Preparing your backup…");
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=async()=>{try{const d=JSON.parse(r.result),s=d&&d.state;if(!s||!Array.isArray(s.loved))throw 0;
+  r.onload=async()=>{let d=null;try{d=JSON.parse(r.result)}catch(err){}e.target.value="";
+    if(d&&d.app==="visit-the-dead-loved-ones"){openImpLoved(d.loved||[],false);return}
+    const s=d&&d.state;if(!s||!Array.isArray(s.loved)){toast("That file isn’t a Visit the Dead backup");return}
+    const nv=(s.visits||[]).length,nl=s.loved.length;
+    confirmBox("Restore this backup?",`It replaces everything on this phone (your loved ones, visits, photos, reflections and achievements) with the backup’s ${nl} ${nl===1?"loved one":"loved ones"} and ${nv} ${nv===1?"visit":"visits"}. This can’t be undone. To add someone else’s loved ones without replacing yours, use “Add from a family file” instead.`,"Restore",async()=>{try{
       await PH.clear().catch(()=>{});
       for(const k in (d.photos||{})){try{const b=await (await fetch(d.photos[k])).blob();await PH.put(k,b)}catch(err){}}
-      state=Object.assign(blankState(),s);save();evalBadges(false);if(mainMap)mainMap._fitted=0;render();toast("Backup restored")}catch(err){toast("That file isn’t a Visit the Dead backup")}
-    e.target.value=""};
+      state=Object.assign(blankState(),s);save();evalBadges(false);if(mainMap)mainMap._fitted=0;render();toast("Backup restored")}catch(err){toast("That backup couldn’t be restored")}})};
   r.readAsText(f);
 };
 
