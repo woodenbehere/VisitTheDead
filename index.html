@@ -561,7 +561,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v9</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v10</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -794,7 +794,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="9";
+const APP_VERSION="10";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1736,7 +1736,7 @@ function padStep(dir){   // controller: same as a swipe; at the end, the finish 
 /* Game controller (PlayStation DualSense over Bluetooth, or any standard pad): ✕ = Amen, on to the next prayer
    (just like a swipe left), and once every prayer is said it presses the finish button. D-pad → also goes on; ○ (Circle) or D-pad ← goes back one.
    Works only while the prayers are open with nothing on top of them, and never while typing in a box.
-   ✕ also closes an achievement card. The right stick scrolls up and down whatever is too long for the screen.
+   ✕ also closes an achievement card. The right stick (or holding the D-pad up or down) scrolls whatever is too long for the screen.
    Browsers only see a controller after its first button press. */
 (()=>{
   if(!navigator.getGamepads)return;
@@ -1772,12 +1772,12 @@ function padStep(dir){   // controller: same as a swipe; at the end, the finish 
     const m=Math.abs(y);if(m<DEAD||document.hidden){acc=0;return}
     acc+=Math.sign(y)*Math.pow((m-DEAD)/(1-DEAD),2)*MAXV*dt/1000;
     const px=Math.trunc(acc);if(!px)return;acc-=px;
-    const s=scroller();if(s)s.scrollBy({top:px,left:0,behavior:"instant"})
+    const s=scroller();if(s)s.scrollTop+=px
   }
   function poll(){raf=0;const pads=[...navigator.getGamepads()].filter(Boolean);if(!pads.length)return;
     const t=now(),dt=Math.min(50,last?t-last:16);last=t;let y=0;
     for(const p of pads){const was=prev[p.index],is=p.buttons.map(b=>b.pressed);prev[p.index]=is;
-      const ry=p.axes&&p.axes.length>3?p.axes[3]:0;if(Math.abs(ry)>Math.abs(y))y=ry;
+      let ry=p.axes&&p.axes.length>3?p.axes[3]:0;if(is[13])ry=.85;else if(is[12])ry=-.85;if(Math.abs(ry)>Math.abs(y))y=ry;
       if(!was||now()-keyAt<WIN)continue;
       const hit=list=>list.some(i=>is[i]&&!was[i]);
       if(hit(NEXT))fire(1);else if(hit(BACK))fire(-1)}
