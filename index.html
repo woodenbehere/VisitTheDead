@@ -561,7 +561,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v10</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v11</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -652,6 +652,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
   <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="markTitle">
     <h3 id="markTitle">Mark a visit</h3>
     <p class="meta" id="markMeta" style="margin:6px 0 8px"></p>
+    <div class="field" style="margin:0 0 12px"><label class="label" for="markDate">Date of the visit</label><input type="date" id="markDate"><span class="hint">Any day in the past, as far back as you need.</span></div>
     <div class="seg" id="markKind" role="group" aria-label="What did you do?"><button data-k="visit" aria-pressed="true">Visited the grave</button><button data-k="prayer" aria-pressed="false">Prayed from home</button></div>
     <div class="label" style="margin-top:14px">For whom</div>
     <ul class="check-list" id="markWho"></ul>
@@ -794,7 +795,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="10";
+const APP_VERSION="11";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1023,10 +1024,15 @@ $("calDayAdd").onclick=()=>{hide("calDayOverlay");openMark(calDayK,null)};
 
 /* ---------- mark a visit (when you didn't pray in the app) ---------- */
 let markK=null,markKind="visit";
-function openMark(k,preId){
-  markK=k;const t=todayK();
+function markHead(){const k=markK,t=todayK(),d=fromDk(k);
   $("markTitle").textContent=k===t?"Mark today’s visit":"Mark a visit";
-  $("markMeta").textContent=k===t?`For today, ${fmtLong(new Date())}.`:`For ${fmtLong(fromDk(k))}.`;
+  $("markMeta").textContent=k===t?`For today, ${fmtLong(d)}.`:`For ${d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}.`}
+$("markDate").addEventListener("change",()=>{const v=$("markDate").value,t=todayK();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$("markDate").value=markK;return}
+  if(v>t){toast("That date hasn’t come yet");$("markDate").value=markK;return}
+  markK=v;markHead()});
+function openMark(k,preId){
+  markK=k;const t=todayK();$("markDate").max=t;$("markDate").min="1800-01-01";$("markDate").value=k;markHead();
   setMarkKind("visit");
   const L=sortedLoved();
   $("markWho").innerHTML=L.map(l=>`<li><label><input type="checkbox" value="${l.id}"${l.id===preId||(L.length===1)?" checked":""}><span>${esc(l.name)}<small>${esc([l.relation,l.cemetery].filter(Boolean).join(" · "))}</small></span></label></li>`).join("")+
@@ -1041,6 +1047,7 @@ $("markGo").onclick=()=>{
   const ids=boxes.map(b=>b.value).filter(Boolean),t=todayK();let at;
   if(markK===t)at=new Date().toISOString();else{const d=fromDk(markK);d.setHours(12,0,0,0);at=d.toISOString()}
   hide("markOverlay");
+  if(markK.slice(0,7)!==t.slice(0,7)){const d=fromDk(markK);calMonth={y:d.getFullYear(),m:d.getMonth()}}   // show that month on the calendar
   const r=addVisit({at,ids,kind:markKind,src:"mark"});
   toast(markKind==="visit"?"Visit marked. Eternal rest grant unto them, O Lord.":"Prayer marked. May they rest in peace.");
   if(markKind==="visit")setTimeout(()=>openMem(r.id),badgeQueue.length?0:350);
