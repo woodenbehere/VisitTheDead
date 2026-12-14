@@ -561,7 +561,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v12</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v13</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -714,6 +714,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     <input type="file" id="memLib" accept="image/*" multiple hidden>
     <div class="field"><label class="label" for="memNote">A note about this visit</label><textarea id="memNote" class="notepad" style="min-height:130px" placeholder="Flowers you left, who came along, what you told them…"></textarea></div>
     <div class="row"><button class="btn primary" id="memSave">Save</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="memDel" style="color:var(--rose);border-color:var(--rose)">Delete this visit</button></div>
   </div>
 </div>
 
@@ -800,7 +801,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="12";
+const APP_VERSION="13";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1124,7 +1125,12 @@ function closeMem(quiet){const r=state.visits.find(x=>x.id===memId);
     if(changed){save();render();refreshLo();evalBadges(true);if(!quiet)toast("Visit updated")}
   }
   hide("memOverlay");if(memBack==="calDayOverlay"){drawCalDay();show("calDayOverlay")}return true}
-$("memSave").onclick=()=>closeMem();$("memClose").onclick=()=>closeMem();
+$("memSave").onclick=()=>closeMem();
+$("memDel").onclick=()=>{const r=state.visits.find(x=>x.id===memId);if(!r)return;const back=memBack;hide("memOverlay");
+  const n=(r.photos||[]).length;
+  confirmBox("Delete this visit?",`${r.kind==="visit"?"Visit":"Prayer"} for ${whoText(r)}, ${fmtDate(r.at)}.${n||r.note?` Its ${[n?(n===1?"photo":n+" photos"):"",r.note?"note":""].filter(Boolean).join(" and ")} will be deleted too.`:""} This can’t be undone.`,"Delete",
+    async()=>{await removeVisit(r.id);refreshLo();toast("Visit deleted");if(back==="calDayOverlay"){drawCalDay();show("calDayOverlay")}},
+    ()=>show("memOverlay"))};$("memClose").onclick=()=>closeMem();
 $("memGrid").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openPhoto(b.dataset.k)});
 /* full-screen photo viewer */
 let viewK=null,viewDelArmed=false;
@@ -1253,7 +1259,7 @@ function drawLo(){
     ${photos.length?`<div class="mem-grid" id="loPhotos">${photos.map(({p,r})=>memPhotoHtml(p,fmtShort(r.at))).join("")}</div>`:`<p class="j-empty">Photos you take at each visit will gather here.</p>`}
     <div class="j-head" style="margin-top:18px">Visits and prayers (${vis.length})</div>
     ${vis.length?`<div>${vis.map(r=>`<div class="visit-row"><div class="visit-top"><div><div class="r-main" style="font-family:var(--f-body);font-size:18px">${r.kind==="visit"?"Visited the grave":"Prayed from home"}</div><div class="r-sub" style="font-family:var(--f-ui);font-size:12.5px;color:var(--muted)">${fmtDate(r.at)} · ${fmtTime(r.at)}${r.src==="app"?" · prayers said here":""}</div></div>
-      <button class="link-btn" data-mem="${r.id}">Edit</button></div>
+      <span style="display:flex;gap:16px;flex:none"><button class="link-btn" data-mem="${r.id}">Edit</button><button class="link-btn danger-link" data-delv="${r.id}">Delete</button></span></div>
       ${(r.photos||[]).length?`<div class="visit-strip">${r.photos.map(p=>memPhotoHtml(p,"")).join("")}</div>`:""}${r.note?`<p class="visit-note">${esc(r.note)}</p>`:""}</div>`).join("")}</div>`:`<p class="j-empty">No visits yet.</p>`}
     <div class="lo-actions-foot"><button class="link-btn danger-link" id="loDel">Remove ${esc(firstName(l))} from Visit the Dead</button></div>`;
   hydrate($("loBody"));
@@ -1267,6 +1273,9 @@ function drawLo(){
   $("loDel").onclick=()=>confirmBox(`Remove ${l.name}?`,"This removes them, their pin and headstone photo from this phone. Visits stay on your calendar.","Remove",async()=>{
     state.loved=state.loved.filter(x=>x.id!==l.id);if(l.photo)try{await PH.del("h:"+l.id)}catch(e){}save();hide("loOverlay");render();evalBadges(false);toast("Removed")},()=>show("loOverlay"));
   $("loBody").querySelectorAll("[data-mem]").forEach(b=>b.onclick=()=>openMem(b.dataset.mem));
+  $("loBody").querySelectorAll("[data-delv]").forEach(b=>b.onclick=()=>{const r=state.visits.find(x=>x.id===b.dataset.delv);if(!r)return;hide("loOverlay");const n=(r.photos||[]).length;
+    confirmBox("Delete this visit?",`${r.kind==="visit"?"Visit":"Prayer"} for ${whoText(r)}, ${fmtDate(r.at)}.${n?` Its ${n===1?"photo":n+" photos"} will be deleted too.`:""} This can’t be undone.`,"Delete",
+      async()=>{await removeVisit(r.id);toast("Visit deleted");openLo(l.id)},()=>show("loOverlay"))});
   $("loBody").querySelectorAll(".mem-ph").forEach(b=>b.onclick=()=>openPhoto(b.dataset.k));
   if(hasPin(l))loadLeaflet().then(()=>{const el=$("loMap");if(!el)return;loMap=makeMap(el,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});
     if(!loMap)return;loMap.setView([l.lat,l.lng],19);L.marker([l.lat,l.lng],{icon:pinIcon("")}).addTo(loMap);setTimeout(()=>loMap.invalidateSize(),60)});
