@@ -561,7 +561,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v11</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v12</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -703,6 +703,11 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
   <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="memTitle">
     <div class="sheet-head" style="top:0;padding-top:0"><h3 id="memTitle">Memories of this visit</h3><button class="close" id="memClose" aria-label="Close">×</button></div>
     <p class="meta" id="memMeta" style="margin:0 0 10px"></p>
+    <div class="field" style="margin:0"><label class="label" for="memDate">Date of the visit</label><input type="date" id="memDate"></div>
+    <div class="seg" id="memKind" role="group" aria-label="What did you do?" style="margin-top:12px"><button data-k="visit" aria-pressed="true">Visited the grave</button><button data-k="prayer" aria-pressed="false">Prayed from home</button></div>
+    <div class="label" style="margin-top:14px">For whom</div>
+    <ul class="check-list" id="memWho"></ul>
+    <div class="label" style="margin:16px 0 6px">Photos</div>
     <div class="mem-grid" id="memGrid"></div>
     <div class="row" style="display:flex;gap:10px;margin-top:10px"><button class="btn primary" id="memCamBtn" style="flex:1">Take a photo</button><button class="btn" id="memLibBtn" style="flex:1">Choose photos</button></div>
     <input type="file" id="memCam" accept="image/*" capture="environment" hidden>
@@ -795,7 +800,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="11";
+const APP_VERSION="12";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1006,7 +1011,7 @@ function drawCalDay(){
   $("calDayTitle").textContent=k===t?`Today, ${fmtShort(fromDk(k))}`:fmtLong(fromDk(k));
   $("calDayMeta").textContent=(an.length?`Anniversary of ${an.map(a=>a.name).join(" and ")}. `:"")+(list.length?"":(k===t?"Nothing marked yet today.":"Nothing was marked this day."));
   $("calDayList").innerHTML=list.map(r=>`<li><div style="min-width:0"><div class="r-main">${r.kind==="visit"?"Visited":"Prayed for"} ${esc(whoText(r))}</div><div class="r-sub">${fmtTime(r.at)} · ${r.kind==="visit"?"at the grave":"from home"}${r.src==="app"?" · prayers said here":""}${r.lang==="la"?" · in Latin":""}${(r.photos||[]).length?` · ${r.photos.length} ${r.photos.length===1?"photo":"photos"}`:""}</div>
-    <div class="j-actions"><button class="link-btn" data-mem="${r.id}">${(r.photos||[]).length||r.note?"Photos & note":"Add photos or a note"}</button><button class="link-btn" data-rid="${r.id}" style="color:var(--rose)">Unmark</button></div></div></li>`).join("");
+    <div class="j-actions"><button class="link-btn" data-mem="${r.id}">Edit${(r.photos||[]).length?` · ${r.photos.length} ${r.photos.length===1?"photo":"photos"}`:""}</button><button class="link-btn" data-rid="${r.id}" style="color:var(--rose)">Unmark</button></div></div></li>`).join("");
   $("calDayList").hidden=!list.length;
   const r=state.reflections[k];
   $("calDayRefl").hidden=!(r&&r.text);if(r&&r.text)$("calDayReflText").textContent=r.text;
@@ -1080,10 +1085,19 @@ $("reflDelete").onclick=()=>{if(!reflDelArmed){reflDelArmed=true;$("reflDelete")
    Visit memories: photos and a note for each visit
    ===================================================================== */
 let memId=null,memBack=null;
+/* Edit a visit: fix its date, where you prayed and for whom, and keep its photos and a note */
+let memKindV="visit";
+function setMemKind(k){memKindV=k;$("memKind").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))}
+$("memKind").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)setMemKind(b.dataset.k)});
 function openMem(id,back){const r=state.visits.find(x=>x.id===id);if(!r)return;memId=id;memBack=back||null;
-  $("memTitle").textContent=r.kind==="visit"?"Memories of this visit":"Photos and a note";
-  $("memMeta").textContent=`${r.kind==="visit"?"Visited":"Prayed for"} ${whoText(r)} · ${fmtDate(r.at)}`;
-  $("memNote").value=r.note||"";drawMemGrid();show("memOverlay")}
+  $("memTitle").textContent="Edit this visit";
+  $("memMeta").textContent=`${r.kind==="visit"?"Visited":"Prayed for"} ${whoText(r)} · ${fmtDate(r.at)} at ${fmtTime(r.at)}`;
+  $("memDate").max=todayK();$("memDate").min="1800-01-01";$("memDate").value=r.day;setMemKind(r.kind);
+  const L=sortedLoved(),gone=r.ids.filter(i=>!lovedById(i));
+  $("memWho").innerHTML=L.map(l=>`<li><label><input type="checkbox" value="${l.id}"${r.ids.includes(l.id)?" checked":""}><span>${esc(l.name)}<small>${esc([l.relation,l.cemetery].filter(Boolean).join(" · "))}</small></span></label></li>`).join("")+
+    `<li><label><input type="checkbox" value=""${!r.ids.length?" checked":""}><span>All the faithful departed<small>A cemetery visit for all the holy souls</small></span></label></li>`;
+  $("memWho").dataset.gone=gone.join(",");
+  $("memNote").value=r.note||"";drawMemGrid();show("memOverlay");$("memOverlay").querySelector(".sheet").scrollTop=0}
 function memPhotoHtml(p,cap){return `<button class="mem-ph" data-k="${esc(p.k)}" aria-label="Open photo${cap?", "+esc(cap):""}"><img data-ph="${esc(p.k)}" alt="">${cap?`<span class="cap">${esc(cap)}</span>`:""}</button>`}
 function drawMemGrid(){const r=state.visits.find(x=>x.id===memId);if(!r)return;$("memGrid").innerHTML=(r.photos||[]).map(p=>memPhotoHtml(p,fmtTime(p.at))).join("");hydrate($("memGrid"))}
 async function addMemPhotos(files){const r=state.visits.find(x=>x.id===memId);if(!r||!files.length)return;
@@ -1093,9 +1107,24 @@ async function addMemPhotos(files){const r=state.visits.find(x=>x.id===memId);if
 $("memCamBtn").onclick=()=>$("memCam").click();$("memLibBtn").onclick=()=>$("memLib").click();
 $("memCam").onchange=e=>{addMemPhotos([...e.target.files]);e.target.value=""};
 $("memLib").onchange=e=>{addMemPhotos([...e.target.files]);e.target.value=""};
-function closeMem(){const r=state.visits.find(x=>x.id===memId);if(r){const t=$("memNote").value.trim();if(t!==(r.note||"")){r.note=t;save();render();refreshLo()}}
-  hide("memOverlay");if(memBack==="calDayOverlay"){drawCalDay();show("calDayOverlay")}}
-$("memSave").onclick=()=>{closeMem();toast("Saved")};$("memClose").onclick=closeMem;
+function closeMem(quiet){const r=state.visits.find(x=>x.id===memId);
+  if(r){
+    const day=$("memDate").value,t=todayK();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>t){toast(day>t?"That date hasn’t come yet":"Choose the date of the visit");$("memDate").value=r.day;return false}
+    const boxes=[...$("memWho").querySelectorAll("input:checked")];
+    if(!boxes.length){toast("Choose who this visit was for");return false}
+    const gone=($("memWho").dataset.gone||"").split(",").filter(Boolean);     // people since removed stay on the visit
+    const ids=boxes.map(b=>b.value).filter(Boolean).concat(gone),note=$("memNote").value.trim();
+    let changed=false;
+    if(day!==r.day){const old=new Date(r.at),d=fromDk(day);d.setHours(old.getHours(),old.getMinutes(),old.getSeconds(),0);r.at=d.toISOString();r.day=day;changed=true;
+      calMonth={y:d.getFullYear(),m:d.getMonth()};if(memBack==="calDayOverlay")calDayK=day}
+    if(memKindV!==r.kind){r.kind=memKindV;changed=true}
+    if(ids.slice().sort().join()!==r.ids.slice().sort().join()){r.ids=ids;changed=true}
+    if(note!==(r.note||"")){r.note=note;changed=true}
+    if(changed){save();render();refreshLo();evalBadges(true);if(!quiet)toast("Visit updated")}
+  }
+  hide("memOverlay");if(memBack==="calDayOverlay"){drawCalDay();show("calDayOverlay")}return true}
+$("memSave").onclick=()=>closeMem();$("memClose").onclick=()=>closeMem();
 $("memGrid").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openPhoto(b.dataset.k)});
 /* full-screen photo viewer */
 let viewK=null,viewDelArmed=false;
@@ -1224,7 +1253,7 @@ function drawLo(){
     ${photos.length?`<div class="mem-grid" id="loPhotos">${photos.map(({p,r})=>memPhotoHtml(p,fmtShort(r.at))).join("")}</div>`:`<p class="j-empty">Photos you take at each visit will gather here.</p>`}
     <div class="j-head" style="margin-top:18px">Visits and prayers (${vis.length})</div>
     ${vis.length?`<div>${vis.map(r=>`<div class="visit-row"><div class="visit-top"><div><div class="r-main" style="font-family:var(--f-body);font-size:18px">${r.kind==="visit"?"Visited the grave":"Prayed from home"}</div><div class="r-sub" style="font-family:var(--f-ui);font-size:12.5px;color:var(--muted)">${fmtDate(r.at)} · ${fmtTime(r.at)}${r.src==="app"?" · prayers said here":""}</div></div>
-      <button class="link-btn" data-mem="${r.id}">${(r.photos||[]).length||r.note?"Edit":"+ Photos"}</button></div>
+      <button class="link-btn" data-mem="${r.id}">Edit</button></div>
       ${(r.photos||[]).length?`<div class="visit-strip">${r.photos.map(p=>memPhotoHtml(p,"")).join("")}</div>`:""}${r.note?`<p class="visit-note">${esc(r.note)}</p>`:""}</div>`).join("")}</div>`:`<p class="j-empty">No visits yet.</p>`}
     <div class="lo-actions-foot"><button class="link-btn danger-link" id="loDel">Remove ${esc(firstName(l))} from Visit the Dead</button></div>`;
   hydrate($("loBody"));
