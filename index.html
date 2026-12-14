@@ -485,6 +485,12 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
 .visit-note{font-family:var(--f-display);font-style:italic;font-size:17px;line-height:1.35;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .j-head + .mem-grid{margin-top:6px}
 .set-pick.visited.anniv .sp-state{color:var(--paper)}
+.coord-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.coord-row input{flex:1 1 180px;min-width:0;font-family:var(--f-ui);font-size:16px}
+.coord-row .btn{min-height:48px;padding:8px 16px;font-size:15px;flex:none}
+.pin-status .err{color:var(--rose);font-weight:600}
+:root[data-theme="dark"] .pin-status .err{color:var(--rose-light)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pin-status .err{color:var(--rose-light)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -555,7 +561,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v4</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v5</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -615,6 +621,8 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
       <span class="label">Exact grave</span>
       <div class="map" id="editMap"></div>
       <div class="map-tools"><button class="btn primary" id="pinHereBtn">Use my location</button><button class="link-btn danger-link" id="pinClearBtn" hidden>Remove pin</button></div>
+      <div class="coord-row"><label class="label" for="fCoord" style="flex-basis:100%">Coordinates</label><input type="text" id="fCoord" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="30.84712, -93.28851"><button class="btn" id="coordBtn">Set pin</button></div>
+      <p class="hint" style="margin:0">Latitude then longitude, in decimal (30.84712, -93.28851) or degrees, minutes, seconds (30°50′49.6″N 93°17′18.6″W). Degrees and decimal minutes work too (30 50.827 N, 93 17.311 W).</p>
       <p class="pin-status" id="pinStatus">Stand at the headstone and tap Use my location, then drag the pin onto the exact stone. You can also tap the map to place it.</p>
     </div>
     <div class="field"><span class="label">Photo of the headstone</span>
@@ -786,7 +794,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="4";
+const APP_VERSION="5";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1123,6 +1131,29 @@ function dirUrl(l){if(hasPin(l))return isIOS?`https://maps.apple.com/?daddr=${l.
 function distM(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function bearing(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
 function fmtDist(m){if(m<160)return`${Math.round(m*3.28084)} ft`;const mi=m/1609.344;return mi<10?`${mi.toFixed(1)} mi`:`${Math.round(mi)} mi`}
+/* coordinates typed in: decimal degrees, degrees-minutes-seconds, or degrees + decimal minutes, with N/S/E/W or +/- */
+function parseCoords(str){
+  const t=String(str||"").toUpperCase().replace(/[′’‘´`]/g,"'").replace(/[″”“]/g,'"').replace(/(\d),(\d)/g,"$1.$2");
+  const toks=[...t.matchAll(/([NSEW])|(-?\d+(?:\.\d+)?)/g)].map(m=>m[1]?{h:m[1]}:{n:m[2]});
+  if(!toks.length)return null;
+  const groups=[];let g={nums:[],h:null};const prefix=!!toks[0].h;
+  for(const k of toks){
+    if(k.h){if(prefix){if(g.nums.length||g.h)groups.push(g);g={nums:[],h:k.h}}else{g.h=k.h;groups.push(g);g={nums:[],h:null}}}
+    else g.nums.push(k.n)}
+  if(g.nums.length||g.h)groups.push(g);
+  let gs=groups.filter(x=>x.nums.length);
+  if(gs.length===1&&!gs[0].h){const a=gs[0].nums;if(a.length%2||a.length>6)return null;gs=[{nums:a.slice(0,a.length/2)},{nums:a.slice(a.length/2)}]}
+  if(gs.length!==2)return null;
+  const val=x=>{if(x.nums.length>3)return NaN;const [d,m="0",sec="0"]=x.nums;const D=Math.abs(+d),M=+m,S=+sec;
+    if(M<0||M>=60||S<0||S>=60||(x.nums.length>1&&D!==Math.floor(D))||(x.nums.length>2&&M!==Math.floor(M)))return NaN;
+    let v=D+M/60+S/3600;if(d.startsWith("-")||x.h==="S"||x.h==="W")v=-v;return v};
+  let [a,b]=gs;if(a.h==="E"||a.h==="W"||b.h==="N"||b.h==="S")[a,b]=[b,a];
+  const lat=val(a),lng=val(b);
+  if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return null;
+  return{lat:+lat.toFixed(7),lng:+lng.toFixed(7)}}
+function fmtDMS(lat,lng){const one=(v,p,n)=>{const a=Math.abs(v);let d=Math.floor(a),m=Math.floor((a-d)*60),s=Math.round(((a-d)*60-m)*600)/10;
+    if(s>=60){s=0;m++}if(m>=60){m=0;d++}return`${d}°${m}′${s.toFixed(1)}″${v<0?n:p}`};return`${one(lat,"N","S")} ${one(lng,"E","W")}`}
+const fmtDec=(lat,lng)=>`${lat.toFixed(6)}, ${lng.toFixed(6)}`;
 const fmtAcc=m=>`±${Math.max(1,Math.round(m*3.28084))} ft`;
 const geoOK=()=>"geolocation" in navigator;
 function geoErr(e){return e&&e.code===1?"Location is turned off for this app. Allow location in your phone’s settings (Safari or Chrome → Location) to pin and find graves.":"Your location couldn’t be found. Step into the open, away from trees, and try again."}
@@ -1171,7 +1202,7 @@ function drawLo(){
   const lines=[l.relation&&l.relation!=="Other"?l.relation:"",l.born?`Born ${fmtYMD(l.born)}`:"",l.died?`Died ${fmtYMD(l.died)}`:""].filter(Boolean);
   $("loBody").innerHTML=`${l.photo?`<img class="lo-photo" data-ph="h:${l.id}" alt="Headstone of ${esc(l.name)}" id="loPhoto">`:""}
     <div class="facts">${lines.length?`<span class="f-line">${esc(lines.join(" · "))}</span>`:""}${l.cemetery?`<span class="f-big">${esc(l.cemetery)}</span>`:""}${l.plot?`<span class="f-line">${esc(l.plot)}</span>`:""}${l.notes?`<p class="f-note">${esc(l.notes)}</p>`:""}</div>
-    ${hasPin(l)?`<div class="map mini" id="loMap"></div><p class="hint" style="margin:6px 0 0">Pinned${l.acc?` to ${fmtAcc(l.acc)}`:""} · ${l.lat.toFixed(6)}, ${l.lng.toFixed(6)}</p>`:`<div class="note">No exact grave pinned yet. Tap Edit, then stand at the headstone and tap Use my location.</div>`}
+    ${hasPin(l)?`<div class="map mini" id="loMap"></div><p class="hint" style="margin:6px 0 0">Pinned${l.acc?` to ${fmtAcc(l.acc)}`:""} · ${fmtDec(l.lat,l.lng)}<br>${fmtDMS(l.lat,l.lng)}</p>`:`<div class="note">No exact grave pinned yet. Tap Edit, then stand at the headstone and tap Use my location.</div>`}
     <div class="act-grid">
       <button class="btn primary wide" id="loPray">Pray for ${esc(firstName(l))}</button>
       ${hasPin(l)?`<button class="btn gold" id="loFind">Walk to the grave</button>`:""}
@@ -1257,11 +1288,21 @@ function placeEditMarker(){if(!editMap||!editPin)return;
   else editMarker.setLatLng([editPin.lat,editPin.lng]);
   if(editAccCircle){editAccCircle.remove();editAccCircle=null}
   if(editPin.acc)editAccCircle=L.circle([editPin.lat,editPin.lng],{radius:editPin.acc,color:"#2f7bf6",weight:1,fillOpacity:.12,interactive:false}).addTo(editMap)}
-function setEditPin(lat,lng,acc,fromTap){stopPinWatch();editPin={lat,lng,acc:acc||0};placeEditMarker();pinStatus(fromTap?"Pin placed. Drag it onto the exact stone if needed.":"Pin moved.")}
+function setEditPin(lat,lng,acc,fromTap,msg){stopPinWatch();editPin={lat,lng,acc:acc||0};placeEditMarker();pinStatus(msg||(fromTap?"Pin placed. Drag it onto the exact stone if needed.":"Pin moved."))}
+function applyCoord(){const raw=$("fCoord").value.trim();
+  if(!raw){$("pinStatus").innerHTML=`<span class="err">Type the latitude and longitude first.</span>`;return}
+  const c=parseCoords(raw);
+  if(!c){$("pinStatus").innerHTML=`<span class="err">Those coordinates couldn’t be read.</span> Put latitude first, then longitude, like 30.84712, -93.28851 or 30°50′49.6″N 93°17′18.6″W.`;return}
+  $("fCoord").blur();setEditPin(c.lat,c.lng,0,false,"Pin set from the coordinates. Drag it onto the exact stone if needed.");
+  if(editMap)editMap.setView([c.lat,c.lng],20)}
+$("coordBtn").onclick=applyCoord;
+$("fCoord").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCoord()}});
+function syncCoord(){if(document.activeElement!==$("fCoord"))$("fCoord").value=editPin?fmtDec(editPin.lat,editPin.lng):""}
 function pinStatus(msg){
-  $("pinClearBtn").hidden=!editPin;
-  if(msg){$("pinStatus").innerHTML=esc(msg)+(editPin?` <br><b>${editPin.lat.toFixed(6)}, ${editPin.lng.toFixed(6)}</b>`:"");return}
-  $("pinStatus").innerHTML=editPin?`Grave pinned${editPin.acc?` (${fmtAcc(editPin.acc)})`:""}: <b>${editPin.lat.toFixed(6)}, ${editPin.lng.toFixed(6)}</b>. Drag the pin onto the exact stone if needed.`
+  $("pinClearBtn").hidden=!editPin;syncCoord();
+  const where=editPin?`<b>${fmtDec(editPin.lat,editPin.lng)}</b> · ${fmtDMS(editPin.lat,editPin.lng)}`:"";
+  if(msg){$("pinStatus").innerHTML=esc(msg)+(editPin?` <br>${where}`:"");return}
+  $("pinStatus").innerHTML=editPin?`Grave pinned${editPin.acc?` (${fmtAcc(editPin.acc)})`:""}: ${where}. Drag the pin onto the exact stone if needed.`
     :"Stand at the headstone and tap Use my location, then drag the pin onto the exact stone. You can also tap the map to place it.";
 }
 function stopPinWatch(){if(pinWatch!==null){navigator.geolocation.clearWatch(pinWatch.id);clearTimeout(pinWatch.t);pinWatch=null;$("pinHereBtn").textContent="Use my location"}}
@@ -1270,7 +1311,7 @@ $("pinHereBtn").onclick=()=>{
   if(!geoOK()){toast("This browser can’t find your location");return}
   let best=null;$("pinHereBtn").textContent="Use this spot";$("pinStatus").textContent="Getting a precise fix… hold the phone still at the headstone.";
   const id=navigator.geolocation.watchPosition(p=>{const c=p.coords;
-      if(!best||c.accuracy<=best.acc){best={lat:c.latitude,lng:c.longitude,acc:c.accuracy};if(pinWatch)pinWatch.best=best;editPin=best;placeEditMarker();if(editMap)editMap.setView([best.lat,best.lng],Math.max(editMap.getZoom(),19))}
+      if(!best||c.accuracy<=best.acc){best={lat:c.latitude,lng:c.longitude,acc:c.accuracy};if(pinWatch)pinWatch.best=best;editPin=best;placeEditMarker();syncCoord();if(editMap)editMap.setView([best.lat,best.lng],Math.max(editMap.getZoom(),19))}
       $("pinStatus").innerHTML=`Precision now <b class="${best.acc<=5?"acc-good":""}">${fmtAcc(best.acc)}</b>${best.acc<=5?" · very good":best.acc<=12?" · good, still improving":" · waiting for a closer fix"}. Tap <b>Use this spot</b> when you’re happy.`;
       if(best.acc<=3){stopPinWatch();pinStatus();toast("Grave pinned")}},
     e=>{stopPinWatch();$("pinStatus").textContent=geoErr(e)},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
