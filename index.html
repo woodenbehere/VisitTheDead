@@ -561,7 +561,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v5</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v6</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -644,7 +644,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
       <button class="link-btn" id="compassBtn" hidden>Turn on the compass</button>
     </div>
     <div class="map" id="findMap" style="margin-top:8px"></div>
-    <div class="act-grid"><button class="btn" id="findDirBtn">Driving directions</button><button class="btn primary" id="findPrayBtn">Pray here</button></div>
+    <div class="act-grid"><button class="btn" id="findDirBtn">Navigate</button><button class="btn primary" id="findPrayBtn">Pray here</button></div>
   </div>
 </div>
 
@@ -794,7 +794,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="5";
+const APP_VERSION="6";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1126,8 +1126,11 @@ function pinIcon(name,gold){return L.divIcon({className:"grave-pin",iconSize:[34
   html:`${name?`<span class="gp-name">${esc(name)}</span>`:""}<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17,43 C17,43 2,26 2,16 A15,15 0 0 1 32,16 C32,26 17,43 17,43Z" fill="${gold?"#c9a24a":"#6a4a8c"}" stroke="#fff" stroke-width="2"/><path d="M11,24 V15 C11,10.5 13.6,8.5 17,8.5 C20.4,8.5 23,10.5 23,15 V24Z" fill="#fffdf9"/><path d="M17,11.5 V20.5 M14,14.5 H20" stroke="${gold?"#6f5418":"#6a4a8c"}" stroke-width="1.8" stroke-linecap="round"/></svg>`})}
 function meIcon(){return L.divIcon({className:"",iconSize:[18,18],iconAnchor:[9,9],html:`<div class="me-dot"></div>`})}
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-function dirUrl(l){if(hasPin(l))return isIOS?`https://maps.apple.com/?daddr=${l.lat},${l.lng}&dirflg=d`:`https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
-  const q=encodeURIComponent([l.cemetery,l.plot].filter(Boolean).join(" ")||l.name);return isIOS?`https://maps.apple.com/?q=${q}`:`https://www.google.com/maps/search/?api=1&query=${q}`}
+/* Navigate: opens Google Maps (the app if it's installed) with turn-by-turn driving directions from where you are now */
+function navUrl(l){const dest=hasPin(l)?`${l.lat},${l.lng}`:encodeURIComponent([l.cemetery,l.plot].filter(Boolean).join(" ")||l.name);
+  return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving&dir_action=navigate`}
+function navigate(l){if(!l)return;if(!hasPin(l)&&!l.cemetery){toast("Pin the grave or add the cemetery first");return}window.open(navUrl(l),"_blank","noopener")}
+const NAV_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>';
 function distM(a,b,c,d){const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function bearing(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
 function fmtDist(m){if(m<160)return`${Math.round(m*3.28084)} ft`;const mi=m/1609.344;return mi<10?`${mi.toFixed(1)} mi`:`${Math.round(mi)} mi`}
@@ -1184,9 +1187,9 @@ function drawNear(){
   if(!pinned.length){$("nearMeta").textContent="Pin a grave from a loved one’s page and it will show here.";$("nearList").innerHTML="";return}
   const rows=pinned.map(l=>({l,d:meFix?distM(meFix.lat,meFix.lng,l.lat,l.lng):null})).sort((a,b)=>meFix?a.d-b.d:a.l.name.localeCompare(b.l.name));
   $("nearMeta").textContent=meFix?`From where you are now (${fmtAcc(meFix.acc)}).`:"Tap “Where am I?” to see how far each grave is.";
-  $("nearList").innerHTML=rows.map(({l,d})=>`<li><div style="min-width:0"><div class="r-main">${esc(l.name)}</div><div class="r-sub">${esc(l.cemetery||"")}${d!==null?`${l.cemetery?" · ":""}${fmtDist(d)} away`:""}</div></div><button class="link-btn" data-find="${l.id}">Find</button></li>`).join("");
+  $("nearList").innerHTML=rows.map(({l,d})=>`<li><div style="min-width:0"><div class="r-main">${esc(l.name)}</div><div class="r-sub">${esc(l.cemetery||"")}${d!==null?`${l.cemetery?" · ":""}${fmtDist(d)} away`:""}</div></div><span style="display:flex;gap:14px;flex:none"><button class="link-btn" data-nav="${l.id}">Navigate</button><button class="link-btn" data-find="${l.id}">Find</button></span></li>`).join("");
 }
-$("nearList").addEventListener("click",e=>{const b=e.target.closest("[data-find]");if(b)openFind(b.dataset.find)});
+$("nearList").addEventListener("click",e=>{const n=e.target.closest("[data-nav]");if(n){navigate(lovedById(n.dataset.nav));return}const b=e.target.closest("[data-find]");if(b)openFind(b.dataset.find)});
 
 /* =====================================================================
    A loved one's page
@@ -1206,7 +1209,7 @@ function drawLo(){
     <div class="act-grid">
       <button class="btn primary wide" id="loPray">Pray for ${esc(firstName(l))}</button>
       ${hasPin(l)?`<button class="btn gold" id="loFind">Walk to the grave</button>`:""}
-      <button class="btn${hasPin(l)?"":" wide"}" id="loDir">Directions</button>
+      <button class="btn${hasPin(l)?"":" wide"}" id="loDir">${NAV_ICON}Navigate</button>
       <button class="btn" id="loMark">Mark a visit</button><button class="btn" id="loShare">Share with family</button>
       <button class="btn wide" id="loEdit">Edit ${him}${hasPin(l)?"":" and pin the grave"}</button>
     </div>
@@ -1220,7 +1223,7 @@ function drawLo(){
   hydrate($("loBody"));
   $("loPray").onclick=()=>{hide("loOverlay");openPrayers({id:l.id})};
   if($("loFind"))$("loFind").onclick=()=>openFind(l.id);
-  $("loDir").onclick=()=>window.open(dirUrl(l),"_blank","noopener");
+  $("loDir").onclick=()=>navigate(l);
   $("loMark").onclick=()=>openMark(todayK(),l.id);
   $("loShare").onclick=()=>shareLoved(l);
   $("loEdit").onclick=()=>openEdit(l.id);
@@ -1368,7 +1371,8 @@ $("compassBtn").onclick=async()=>{try{const r=await DeviceOrientationEvent.reque
 function closeFind(){if(findWatch!==null)navigator.geolocation.clearWatch(findWatch);findWatch=null;window.removeEventListener("deviceorientationabsolute",onOrient);window.removeEventListener("deviceorientation",onOrient);
   if(findMap){findMap._fitDone=0;if(findLine){findLine.remove();findLine=null}}hide("findOverlay")}
 $("findClose").onclick=closeFind;
-$("findDirBtn").onclick=()=>{const l=lovedById(findId);if(l)window.open(dirUrl(l),"_blank","noopener")};
+$("findDirBtn").onclick=()=>navigate(lovedById(findId));
+$("findDirBtn").innerHTML=NAV_ICON+"Navigate";
 $("findPrayBtn").onclick=()=>{const id=findId;closeFind();hide("loOverlay");openPrayers({id})};
 
 /* =====================================================================
