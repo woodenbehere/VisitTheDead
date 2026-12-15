@@ -411,7 +411,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
 .compass .tick{stroke:var(--bud-edge);stroke-width:1.5}
 .compass .north{fill:var(--rose);font-family:var(--f-ui);font-weight:600;font-size:13px;text-anchor:middle}
 .compass .arrow{fill:var(--marian);stroke:var(--paper);stroke-width:2;transition:transform .25s}
-.compass.here .arrow{fill:var(--gold)}
+.compass.here .arrow,.compass.ontrack .arrow{fill:var(--gold)}
 .find-dist{font-family:var(--f-display);font-weight:700;font-size:44px;line-height:1;color:var(--marian)}
 .find-sub{font-family:var(--f-ui);font-size:14px;color:var(--muted);min-height:20px}
 .find-here{font-family:var(--f-display);font-size:24px;font-weight:600;color:var(--gold-text)}
@@ -564,7 +564,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v15</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v16</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -825,7 +825,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="15";
+const APP_VERSION="16";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -1430,33 +1430,58 @@ $("editSave").onclick=async()=>{
 /* =====================================================================
    Walk to the grave: live distance and an arrow to the exact stone
    ===================================================================== */
-let findId=null,findWatch=null,findFix=null,heading=null,findMap=null,findGrave=null,findMe=null,findLine=null;
+let findId=null,findWatch=null,findFix=null,findMap=null,findGrave=null,findMe=null,findLine=null;
+/* Which way is "forward": the phone's compass when the browser reports it (Brave often blocks it), otherwise the
+   direction you're walking, worked out from GPS as you move. The arrow then points relative to that, so straight up
+   means you're heading toward the grave. Before either is known it points relative to north (N at the top). */
+let compassH=null,compassAt=0,walkH=null,walkAnchor=null;
+const angDiff=(a,b)=>((a-b+540)%360)-180;            // signed difference, -180..180
+const blendAng=(old,nw,k)=>old===null?nw:(old+angDiff(nw,old)*k+360)%360;
+function fwd(){if(compassH!==null&&Date.now()-compassAt<3000)return{h:compassH,src:"compass"};if(walkH!==null)return{h:walkH,src:"walk"};return{h:null,src:null}}
 (function(){let d="";for(let a=0;a<360;a+=30)d+=`<line class="tick" x1="0" y1="-92" x2="0" y2="${a%90?-84:-78}" transform="rotate(${a})"/>`;$("compassDial").innerHTML=d+`<text class="north" x="0" y="-64">N</text>`})();
-function openFind(id){const l=lovedById(id);if(!hasPin(l))return;findId=id;findFix=null;
-  $("findTitle").textContent=`Find ${l.name}`;$("findDist").textContent="…";$("findSub").textContent="Finding your location…";$("compass").classList.remove("here");
+function openFind(id){const l=lovedById(id);if(!hasPin(l))return;findId=id;findFix=null;walkH=null;walkAnchor=null;
+  $("findTitle").textContent=`Find ${l.name}`;$("findDist").textContent="…";$("findSub").textContent="Finding your location…";$("compass").classList.remove("here","ontrack");
   show("findOverlay");startHeading();
   if(!geoOK()){$("findSub").textContent="This browser can’t find your location.";return}
-  findWatch=navigator.geolocation.watchPosition(p=>{findFix={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};updFind()},e=>{$("findSub").textContent=geoErr(e)},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+  findWatch=navigator.geolocation.watchPosition(onFindFix,e=>{$("findSub").textContent=geoErr(e)},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
   loadLeaflet().then(()=>{if($("findOverlay").hidden)return;if(!findMap){findMap=makeMap($("findMap"))}if(!findMap)return;
     if(findGrave)findGrave.remove();findGrave=L.marker([l.lat,l.lng],{icon:pinIcon(firstName(l),true)}).addTo(findMap);findMap.setView([l.lat,l.lng],19);setTimeout(()=>{findMap.invalidateSize();updFind()},80)});
 }
+function onFindFix(p){const c=p.coords;findFix={lat:c.latitude,lng:c.longitude,acc:c.accuracy};
+  // GPS course while moving; otherwise the line from the last spot you were clearly away from
+  if(typeof c.heading==="number"&&isFinite(c.heading)&&typeof c.speed==="number"&&c.speed>=.5)walkH=blendAng(walkH,c.heading,.6);
+  else if(!walkAnchor)walkAnchor={...findFix};
+  else{const d=distM(walkAnchor.lat,walkAnchor.lng,findFix.lat,findFix.lng);
+    if(d>=Math.max(4,Math.min(findFix.acc,15)*.6)){walkH=blendAng(walkH,bearing(walkAnchor.lat,walkAnchor.lng,findFix.lat,findFix.lng),.7);walkAnchor={...findFix}}}
+  updFind()}
 function updFind(){const l=lovedById(findId);if(!l||!findFix)return;
-  const d=distM(findFix.lat,findFix.lng,l.lat,l.lng),b=bearing(findFix.lat,findFix.lng,l.lat,l.lng),here=d<=Math.max(5,Math.min(findFix.acc,12));
-  $("compass").classList.toggle("here",here);
+  const d=distM(findFix.lat,findFix.lng,l.lat,l.lng),b=bearing(findFix.lat,findFix.lng,l.lat,l.lng),here=d<=Math.max(5,Math.min(findFix.acc,12)),f=fwd();
+  const rot=f.h===null?b:angDiff(b,f.h),onTrack=f.h!==null&&!here&&Math.abs(rot)<=25;
+  $("compass").classList.toggle("here",here);$("compass").classList.toggle("ontrack",onTrack);
   $("findDist").textContent=here?"You’re here":fmtDist(d);
-  $("findSub").innerHTML=here?`<span class="find-here">At ${esc(firstName(l))}’s grave</span>`:`${heading===null?"Arrow points the way, with north (N) at the top":"Follow the arrow"} · GPS ${fmtAcc(findFix.acc)}`;
-  const rot=heading===null?b:b-heading;$("arrowG").setAttribute("transform",`rotate(${rot.toFixed(1)})`);$("compassDial").setAttribute("transform",`rotate(${heading===null?0:(-heading).toFixed(1)})`);
+  const how=f.src==="compass"?(onTrack?"On track, keep going":"Turn until the arrow points straight up"):
+    f.src==="walk"?(onTrack?"On track, keep walking":"Turn toward the arrow and keep walking; it follows the way you walk"):
+    "Walk a few steps and the arrow will turn with you (until then N is north)";
+  $("findSub").innerHTML=here?`<span class="find-here">At ${esc(firstName(l))}’s grave</span>`:`${how} · GPS ${fmtAcc(findFix.acc)}`;
+  $("arrowG").setAttribute("transform",`rotate(${rot.toFixed(1)})`);$("compassDial").setAttribute("transform",`rotate(${f.h===null?0:(-f.h).toFixed(1)})`);
   if(findMap){if(!findMe)findMe=L.marker([findFix.lat,findFix.lng],{icon:meIcon(),interactive:false});findMe.setLatLng([findFix.lat,findFix.lng]).addTo(findMap);
     if(findLine)findLine.setLatLngs([[findFix.lat,findFix.lng],[l.lat,l.lng]]);else findLine=L.polyline([[findFix.lat,findFix.lng],[l.lat,l.lng]],{color:"#c9a24a",weight:3,dashArray:"6 6"}).addTo(findMap);
     if(!findMap._fitDone){findMap.fitBounds([[findFix.lat,findFix.lng],[l.lat,l.lng]],{padding:[40,40],maxZoom:20});findMap._fitDone=1}}
 }
-function onOrient(e){let h=null;if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==="number")h=360-e.alpha;
-  if(h===null)return;heading=(h+(screen.orientation&&screen.orientation.angle||0))%360;$("compassBtn").hidden=true;updFind()}
-function startHeading(){heading=null;
-  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){$("compassBtn").hidden=false;return}   // iPhone: needs a tap to allow
-  window.addEventListener("deviceorientationabsolute",onOrient);window.addEventListener("deviceorientation",onOrient)}
-$("compassBtn").onclick=async()=>{try{const r=await DeviceOrientationEvent.requestPermission();if(r==="granted"){window.addEventListener("deviceorientation",onOrient);$("compassBtn").hidden=true}else toast("Compass not allowed; the arrow will use north instead")}catch(e){toast("Compass isn’t available")}};
-function closeFind(){if(findWatch!==null)navigator.geolocation.clearWatch(findWatch);findWatch=null;window.removeEventListener("deviceorientationabsolute",onOrient);window.removeEventListener("deviceorientation",onOrient);
+let orientT=0,orientTrail=0;
+function onOrient(e){let h=null;if(typeof e.webkitCompassHeading==="number"&&isFinite(e.webkitCompassHeading))h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==="number")h=360-e.alpha;
+  if(h===null)return;h=(h+(screen.orientation&&screen.orientation.angle||0)+360)%360;
+  compassH=blendAng(compassH,h,.35);compassAt=Date.now();$("compassBtn").hidden=true;
+  const n=performance.now();clearTimeout(orientTrail);if(n-orientT>60){orientT=n;updFind()}else orientTrail=setTimeout(()=>{orientT=performance.now();updFind()},70)}
+let compassAskT=0;
+function startHeading(){compassH=null;compassAt=0;$("compassBtn").hidden=true;
+  // Always listen. Newer Chrome/Brave also have the iPhone-style requestPermission, so that is no sign of an iPhone; it is only
+  // needed when no reading arrives, and then the "Turn on the compass" link appears.
+  window.addEventListener("deviceorientationabsolute",onOrient);window.addEventListener("deviceorientation",onOrient);
+  clearTimeout(compassAskT);
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function")compassAskT=setTimeout(()=>{if(!compassAt&&!$("findOverlay").hidden)$("compassBtn").hidden=false},1200)}
+$("compassBtn").onclick=async()=>{try{const r=await DeviceOrientationEvent.requestPermission();if(r==="granted"){window.addEventListener("deviceorientation",onOrient);$("compassBtn").hidden=true}else toast("Compass not allowed; the arrow will follow the way you walk")}catch(e){toast("Compass isn’t available; the arrow will follow the way you walk")}};
+function closeFind(){clearTimeout(compassAskT);if(findWatch!==null)navigator.geolocation.clearWatch(findWatch);findWatch=null;window.removeEventListener("deviceorientationabsolute",onOrient);window.removeEventListener("deviceorientation",onOrient);
   if(findMap){findMap._fitDone=0;if(findLine){findLine.remove();findLine=null}}hide("findOverlay")}
 $("findClose").onclick=closeFind;
 $("findDirBtn").onclick=()=>navigate(lovedById(findId));
