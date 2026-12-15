@@ -492,6 +492,8 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
 :root[data-theme="dark"] .pin-status .err{color:var(--rose-light)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pin-status .err{color:var(--rose-light)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.mem-ph.missing{display:grid;place-items:center;border:1px dashed var(--line);background:var(--bg)}
+.mem-ph .miss{font-family:var(--f-ui);font-size:11px;color:var(--muted);text-align:center;padding:4px}
 </style>
 </head>
 <body class="locked" data-mode="loved">
@@ -562,7 +564,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v14</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v15</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -627,6 +629,7 @@ input[type=date]{font-family:var(--f-ui);font-size:16px;-webkit-appearance:none;
       <p class="pin-status" id="pinStatus">Stand at the headstone and tap Use my location, then drag the pin onto the exact stone. You can also tap the map to place it.</p>
     </div>
     <div class="field"><span class="label">Photo of the headstone</span>
+      <span class="hint" id="photoMiss" hidden style="color:var(--rose)">The saved photo is missing from this phone. Add it again below.</span>
       <div class="photo-row"><img class="photo-prev" id="photoPrev" alt="" hidden><button class="btn" id="photoBtn">Add a photo</button><button class="link-btn danger-link" id="photoDel" hidden>Remove</button></div>
       <input type="file" id="photoFile" accept="image/*" hidden>
     </div>
@@ -822,7 +825,7 @@ const READINGS = [{"dr": ["John 11:25-26", "Jesus said to her: I am the resurrec
 const DE_PROFUNDIS = {"dr": ["Psalm 129", ["Out of the depths I have cried to thee, O Lord:", "Lord, hear my voice. Let thy ears be attentive to the voice of my supplication.", "If thou, O Lord, wilt mark iniquities: Lord, who shall stand it.", "For with thee there is merciful forgiveness: and by reason of thy law, I have waited for thee, O Lord. My soul hath relied on his word:", "My soul hath hoped in the Lord.", "From the morning watch even until night, let Israel hope in the Lord.", "Because with the Lord there is mercy: and with him plentiful redemption.", "And he shall redeem Israel from all his iniquities."]], "web": ["Psalm 130", ["Out of the depths I have cried to you, Yahweh.", "Lord, hear my voice. Let your ears be attentive to the voice of my petitions.", "If you, Yah, kept a record of sins, Lord, who could stand?", "But there is forgiveness with you, therefore you are feared.", "I wait for Yahweh. My soul waits. I hope in his word.", "My soul longs for the Lord more than watchmen long for the morning; more than watchmen for the morning.", "Israel, hope in Yahweh, for with Yahweh there is loving kindness. With him is abundant redemption.", "He will redeem Israel from all their sins."]], "la": ["Ps 129", ["De profundis clamavi ad te, Domine;", "Domine, exaudi vocem meam. Fiant aures tuae intendentes in vocem deprecationis meae.", "Si iniquitates observaveris, Domine, Domine, quis sustinebit?", "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo eius:", "speravit anima mea in Domino.", "A custodia matutina usque ad noctem, speret Israël in Domino.", "Quia apud Dominum misericordia, et copiosa apud eum redemptio.", "Et ipse redimet Israël ex omnibus iniquitatibus eius."]]};
 
 
-const APP_VERSION="14";
+const APP_VERSION="15";
 const REQUIRE_PIN=false; // no PIN until you choose one (Set a PIN at the bottom of the page)
 const LS_KEY="visitdead-data", THEME_KEY="visitdead-theme", PIN_KEY="visitdead-pin";
 const $=id=>document.getElementById(id);
@@ -857,15 +860,30 @@ function save(){state.updatedAt=Date.now();try{localStorage.setItem(LS_KEY,JSON.
 const PH={p:null,urls:{},
   open(){if(!this.p)this.p=new Promise((res,rej)=>{const r=indexedDB.open("visitdead-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.p},
   async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("p",mode),st=t.objectStore("p");let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
-  put(k,blob){if(this.urls[k]){URL.revokeObjectURL(this.urls[k]);delete this.urls[k]}return this.tx("readwrite",s=>s.put(blob,k))},
-  get(k){return this.tx("readonly",s=>s.get(k))},
+  /* Photos are stored as their bytes ({t:type,b:ArrayBuffer}) inside the database. Earlier versions stored Blobs, which the browser
+     keeps as separate files that Chromium browsers (Brave, Chrome) can lose after the browser updates; those are moved over on start. */
+  async put(k,blob){if(this.urls[k]){URL.revokeObjectURL(this.urls[k]);delete this.urls[k]}const b=await blob.arrayBuffer();return this.tx("readwrite",s=>s.put({t:blob.type||"image/jpeg",b},k))},
+  raw(k){return this.tx("readonly",s=>s.get(k))},
+  async get(k){const v=await this.raw(k);if(!v)return null;
+    if(v instanceof Blob){const b=await v.arrayBuffer();try{await this.tx("readwrite",s=>s.put({t:v.type||"image/jpeg",b},k))}catch(e){}return new Blob([b],{type:v.type||"image/jpeg"})}   // throws if the old file is gone
+    return v.b?new Blob([v.b],{type:v.t||"image/jpeg"}):null},
   del(k){if(this.urls[k]){URL.revokeObjectURL(this.urls[k]);delete this.urls[k]}return this.tx("readwrite",s=>s.delete(k))},
   keys(){return this.tx("readonly",s=>s.getAllKeys())},
   clear(){for(const k in this.urls)URL.revokeObjectURL(this.urls[k]);this.urls={};return this.tx("readwrite",s=>s.clear())},
   async url(k){if(this.urls[k])return this.urls[k];try{const b=await this.get(k);if(!b)return"";return this.urls[k]=URL.createObjectURL(b)}catch(e){return""}}
 };
-function hydrate(root){(root||document).querySelectorAll("img[data-ph]").forEach(async im=>{const u=await PH.url(im.dataset.ph);if(u){im.src=u;return}
-  if(im.parentElement&&im.parentElement.classList.contains("lo-thumb"))im.outerHTML=`<svg viewBox="-26 -26 52 52" class="ico" aria-hidden="true">${GRAVE_ICON}</svg>`;else im.hidden=true})}
+/* a photo that can't be read shows a clear "Photo missing" note, never a broken image */
+function photoMissing(im){const par=im.parentElement;if(!par)return;
+  if(par.classList.contains("lo-thumb")){im.outerHTML=`<svg viewBox="-26 -26 52 52" class="ico" aria-hidden="true">${GRAVE_ICON}</svg>`;return}
+  if(im.classList.contains("lo-photo")){im.outerHTML=`<div class="note">The headstone photo is missing from this phone. Tap Edit, then Change photo, to add it again.</div>`;return}
+  if(par.classList.contains("mem-ph")){par.classList.add("missing");im.remove();par.insertAdjacentHTML("afterbegin",`<span class="miss">Photo missing</span>`);return}
+  im.hidden=true}
+function hydrate(root){(root||document).querySelectorAll("img[data-ph]").forEach(async im=>{const u=await PH.url(im.dataset.ph);
+  if(u){im.onerror=()=>photoMissing(im);im.src=u}else photoMissing(im)})}
+/* move photos saved by earlier versions into the sturdier storage, once, quietly */
+async function migratePhotos(){let gone=0;try{for(const k of await PH.keys()){const v=await PH.raw(k);if(v instanceof Blob){try{await PH.get(k)}catch(e){gone++}}}}catch(e){return}
+  let told=0;try{told=+localStorage.getItem(LS_KEY+"-photos-missing")||0;localStorage.setItem(LS_KEY+"-photos-missing",gone)}catch(e){}
+  if(gone>told)toast(gone===1?"One photo couldn’t be read by this browser. Where you see “Photo missing”, add it again.":`${gone} photos couldn’t be read by this browser. Where you see “Photo missing”, add them again.`)}
 function shrink(file,max=1600,q=.82){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
     c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error("photo")),"image/jpeg",q)};
@@ -1159,7 +1177,7 @@ $("memGrid").addEventListener("click",e=>{const b=e.target.closest("[data-k]");i
 let viewK=null,viewDelArmed=false;
 function photoInfo(k){if(k.startsWith("h:")){const l=lovedById(k.slice(2));return{cap:l?`${l.name} · headstone`:"Headstone"}}
   for(const r of state.visits){const p=(r.photos||[]).find(p=>p.k===k);if(p)return{r,p,cap:`${whoText(r)} · ${fmtDate(p.at)}`}}return{cap:""}}
-async function openPhoto(k){viewK=k;viewDelArmed=false;$("viewDel").textContent="Delete";$("viewImg").src=await PH.url(k);$("viewCap").textContent=photoInfo(k).cap;show("photoOverlay")}
+async function openPhoto(k){const u=await PH.url(k);if(!u){toast("That photo is missing from this phone");return}viewK=k;viewDelArmed=false;$("viewDel").textContent="Delete";$("viewImg").src=u;$("viewCap").textContent=photoInfo(k).cap;show("photoOverlay")}
 $("viewClose").onclick=()=>hide("photoOverlay");
 $("viewDel").onclick=async()=>{if(!viewDelArmed){viewDelArmed=true;$("viewDel").textContent="Tap again to delete";return}
   const info=photoInfo(viewK);
@@ -1337,7 +1355,8 @@ function openEdit(id){
   $("fName").value=l?l.name:"";$("fRel").value=l?l.relation||"Other":"Father";$("fSex").value=l?l.sex||"m":"m";
   $("fBorn").value=l?l.born||"":"";$("fDied").value=l?l.died||"":"";$("fCem").value=l?l.cemetery||"":"";$("fPlot").value=l?l.plot||"":"";$("fNotes").value=l?l.notes||"":"";
   editPin=l&&hasPin(l)?{lat:l.lat,lng:l.lng,acc:l.acc||0}:null;editPhoto=null;editPhotoDel=false;
-  if(l&&l.photo){$("photoPrev").hidden=false;PH.url("h:"+l.id).then(u=>{$("photoPrev").src=u})}else{$("photoPrev").hidden=true;$("photoPrev").removeAttribute("src")}
+  $("photoMiss").hidden=true;
+  if(l&&l.photo){$("photoPrev").hidden=false;$("photoPrev").onerror=editPhotoMissing;PH.url("h:"+l.id).then(u=>{if(u)$("photoPrev").src=u;else editPhotoMissing()})}else{$("photoPrev").hidden=true;$("photoPrev").removeAttribute("src")}
   $("photoBtn").textContent=l&&l.photo?"Change photo":"Add a photo";$("photoDel").hidden=!(l&&l.photo);
   pinStatus();
   if(!$("loOverlay").hidden)hide("loOverlay");
@@ -1391,8 +1410,9 @@ $("pinHereBtn").onclick=()=>{
 $("pinClearBtn").onclick=()=>{stopPinWatch();editPin=null;if(editMarker){editMarker.remove();editMarker=null}if(editAccCircle){editAccCircle.remove();editAccCircle=null}pinStatus()};
 $("photoBtn").onclick=()=>$("photoFile").click();
 $("photoFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{editPhoto=await shrink(f,1400);editPhotoDel=false;$("photoPrev").src=URL.createObjectURL(editPhoto);$("photoPrev").hidden=false;$("photoBtn").textContent="Change photo";$("photoDel").hidden=false}catch(err){toast("That photo couldn’t be opened")}};
-$("photoDel").onclick=()=>{editPhoto=null;editPhotoDel=true;$("photoPrev").hidden=true;$("photoBtn").textContent="Add a photo";$("photoDel").hidden=true};
+  try{editPhoto=await shrink(f,1400);editPhotoDel=false;$("photoMiss").hidden=true;$("photoPrev").onerror=null;$("photoPrev").src=URL.createObjectURL(editPhoto);$("photoPrev").hidden=false;$("photoBtn").textContent="Change photo";$("photoDel").hidden=false}catch(err){toast("That photo couldn’t be opened")}};
+function editPhotoMissing(){if(editPhoto)return;$("photoPrev").hidden=true;$("photoPrev").removeAttribute("src");$("photoMiss").hidden=false;$("photoBtn").textContent="Add the photo again"}
+$("photoDel").onclick=()=>{$("photoMiss").hidden=true;editPhoto=null;editPhotoDel=true;$("photoPrev").hidden=true;$("photoBtn").textContent="Add a photo";$("photoDel").hidden=true};
 function closeEdit(){stopPinWatch();hide("editOverlay");if(editId&&lovedById(editId))openLo(editId)}
 $("editClose").onclick=closeEdit;$("editCancel").onclick=closeEdit;
 $("editSave").onclick=async()=>{
@@ -2082,6 +2102,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+setTimeout(migratePhotos,1500);
 </script>
 </body>
 </html>
