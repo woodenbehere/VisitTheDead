@@ -1,0 +1,120 @@
+/* Loved ones list */
+/* loved ones list */
+.lo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lo-item {
+  border-top: 1px solid var(--line);
+}
+.lo-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.lo-btn {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 12px 2px;
+  min-height: 72px;
+  -webkit-tap-highlight-color: transparent;
+}
+.lo-thumb {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.lo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lo-thumb svg {
+  width: 38px;
+  height: 38px;
+  overflow: visible;
+}
+.lo-body {
+  flex: 1;
+  min-width: 0;
+}
+.lo-name {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.lo-meta {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.lo-last {
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  color: var(--rose);
+  font-weight: 500;
+  margin-top: 2px;
+}
+:root[data-theme='dark'] .lo-last {
+  color: var(--rose-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lo-last {
+    color: var(--rose-light);
+  }
+}
+.lo-chev {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--f-ui);
+  font-size: 22px;
+}
+.pin-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--f-ui);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--marian);
+  background: var(--marian-soft);
+  border-radius: 99px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.pin-flag.no {
+  color: var(--muted);
+  background: var(--bud);
+}
+.add-btn {
+  min-height: 40px;
+  border-radius: 99px;
+  border: 1px solid var(--marian);
+  background: var(--marian);
+  color: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -1,0 +1,189 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "icon": "\ud83d\udcd6",
+   "blurb": "What the app does, how the code is laid out, how it's built, and how to read this book.",
+   "items": [
+    {
+     "chapter": "welcome"
+    },
+    {
+     "chapter": "the-app"
+    },
+    {
+     "chapter": "code-layout"
+    },
+    {
+     "chapter": "build-and-tools"
+    },
+    {
+     "chapter": "javascript-primer"
+    },
+    {
+     "folder": "project"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "icon": "\ud83e\uddf1",
+   "blurb": "The saved data and the photo store, days and dates, the icons, and how the screen is drawn.",
+   "items": [
+    {
+     "chapter": "saved-data"
+    },
+    {
+     "chapter": "days-and-dates"
+    },
+    {
+     "chapter": "drawing-the-screen"
+    },
+    {
+     "folder": "core"
+    }
+   ]
+  },
+  {
+   "id": "graves",
+   "title": "The map and pinned graves",
+   "icon": "\ud83d\udccd",
+   "blurb": "Maps, pinning the exact grave, typed coordinates, Navigate, walking to the stone with a live arrow, and a loved one's page.",
+   "items": [
+    {
+     "chapter": "maps-and-pins"
+    },
+    {
+     "chapter": "coordinates"
+    },
+    {
+     "chapter": "walking-to-the-grave"
+    },
+    {
+     "folder": "map"
+    },
+    {
+     "folder": "graves"
+    }
+   ]
+  },
+  {
+   "id": "praying",
+   "title": "The prayers for the dead",
+   "icon": "\ud83d\udd6f\ufe0f",
+   "blurb": "The words in English and Latin, the four sections of the prayers sheet, the candles, picking up where you left off, swiping and the controller.",
+   "items": [
+    {
+     "chapter": "prayers-and-translations"
+    },
+    {
+     "chapter": "the-prayers-sheet"
+    },
+    {
+     "chapter": "resume-swipe-controller"
+    },
+    {
+     "folder": "data"
+    },
+    {
+     "folder": "prayers"
+    }
+   ]
+  },
+  {
+   "id": "visits",
+   "title": "Visits, calendar and photos",
+   "icon": "\ud83d\udcc5",
+   "blurb": "The Today card, the visit calendar, marking and editing visits, the photos kept with them, and achievements.",
+   "items": [
+    {
+     "chapter": "calendar-and-visits"
+    },
+    {
+     "chapter": "visit-photos"
+    },
+    {
+     "chapter": "achievements"
+    },
+    {
+     "folder": "home"
+    },
+    {
+     "folder": "calendar"
+    },
+    {
+     "folder": "visits"
+    },
+    {
+     "folder": "achievements"
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "title": "Around the app",
+   "icon": "\ud83d\udd12",
+   "blurb": "Sharing loved ones with family, backups, pop-ups, the PIN lock, installing and working offline.",
+   "items": [
+    {
+     "chapter": "sharing-and-backup"
+    },
+    {
+     "chapter": "pin-and-offline"
+    },
+    {
+     "folder": "sharing"
+    },
+    {
+     "folder": "ui"
+    },
+    {
+     "folder": "app"
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "The look",
+   "icon": "\ud83c\udfa8",
+   "blurb": "Colours, light and dark, the layout on a folded and unfolded phone, and every stylesheet.",
+   "items": [
+    {
+     "chapter": "styles-and-themes"
+    },
+    {
+     "folder": "css"
+    }
+   ]
+  }
+ ],
+ "appendix": [
+  {
+   "route": "examples",
+   "title": "Live examples",
+   "icon": "\ud83e\uddea"
+  },
+  {
+   "route": "issues",
+   "title": "Optimizations & corrections",
+   "icon": "\ud83d\udee0\ufe0f"
+  },
+  {
+   "route": "index",
+   "title": "Index of every function",
+   "icon": "\ud83d\udd24"
+  },
+  {
+   "route": "gallery",
+   "title": "Screenshot gallery",
+   "icon": "\ud83d\uddbc\ufe0f"
+  },
+  {
+   "route": "status",
+   "title": "What's explained so far",
+   "icon": "\u2705"
+  }
+ ]
+}

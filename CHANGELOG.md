@@ -2,6 +2,12 @@
 
 Newest first. The version is the one in the footer and in `sw.js`.
 
+## v18 — 2026-12-24
+
+- The Code Compendium, at `compendium/`: every file of the app explained, with chapters on the map and pinned graves, the prayers for the dead, and the visit calendar and photos, 14 live examples, screenshots with made-up sample graves, and a list of problems found (not yet fixed). It installs as its own app.
+- The service worker leaves `compendium/` to its own offline worker. Nothing else in the app changed.
+- The smoke test also opens the PIN screen, and shows a made-up spot in place of the app's coordinate examples in its screenshots.
+
 ## v17 — 2026-12-24
 
 - The code is now split into readable files under `src/` with a build, code map, lint, smoke test and CI. The built app is identical apart from the version number.

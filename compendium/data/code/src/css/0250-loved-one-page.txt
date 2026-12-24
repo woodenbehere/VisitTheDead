@@ -1,0 +1,52 @@
+/* A loved one's page */
+/* loved one detail */
+.lo-photo {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  margin: 4px 0 10px;
+  background: var(--bud);
+}
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 12px;
+}
+.facts .f-big {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.facts .f-line {
+  font-family: var(--f-ui);
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.facts .f-note {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-size: 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.act-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.act-grid .btn {
+  min-height: 50px;
+}
+.act-grid .btn.wide {
+  grid-column: 1/-1;
+}
+.danger-link {
+  color: var(--rose) !important;
+}

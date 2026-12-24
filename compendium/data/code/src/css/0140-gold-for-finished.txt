@@ -1,0 +1,16 @@
+/* Gold for finished parts */
+/* gold for finished parts of the prayers */
+#prayBody > details.sec-done > summary {
+  color: var(--gold-text);
+}
+#prayBody > details.sec-done > summary .n {
+  background: var(--gold);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--gold);
+}
+#prayBody > details.sec-done > .prayer,
+#prayBody > details.sec-done > .prayer :is(p, li, h4, strong, em, span, summary, ol) {
+  color: var(--gold-text) !important;
+  transition: color 0.4s;
+}

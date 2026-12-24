@@ -1,0 +1,93 @@
+{
+  "app": "Visit the Dead",
+  "short": "VtD Compendium",
+  "lede": "Every part of the app's code, explained: pinning a grave to the exact stone, walking to it with a live arrow, the prayers for the dead in English and Latin, and keeping each visit with its photos, plus every file of the rest.",
+  "searchExample": "parseCoords, updFind, seqFor",
+  "version": "visitdead-(v[\\d.]+)",
+  "credits": "Jacoby / Parden Web Apps 2026",
+  "email": "jdparden@gmail.com",
+  "venmo": "James-Parden",
+  "background": "#0e1424",
+  "files": [
+    [
+      "src/index.template.html",
+      "html",
+      "The page the app is built into: head and all the markup"
+    ],
+    [
+      "src/css/*.css",
+      "css",
+      ""
+    ],
+    [
+      "sw.js",
+      "js",
+      "The service worker: works offline, and picks up new versions"
+    ],
+    [
+      "manifest.webmanifest",
+      "json",
+      "The web app manifest: name, colours and icons for installing"
+    ],
+    [
+      "src/types/app.d.ts",
+      "js",
+      "Shapes of the saved data, for the editor"
+    ],
+    [
+      "tools/build.mjs",
+      "js",
+      "Builds index.html (and the standalone copies) from src/"
+    ],
+    [
+      "tools/version.mjs",
+      "js",
+      "Bumps the version"
+    ],
+    [
+      "tools/codemap.mjs",
+      "js",
+      "Writes CODEMAP.md and the list of global names"
+    ],
+    [
+      "tools/smoke.mjs",
+      "js",
+      "The smoke test: walks through the app in a real browser"
+    ],
+    [
+      "tools/compendium.mjs",
+      "js",
+      "Builds this compendium"
+    ],
+    [
+      "tools/tries.mjs",
+      "js",
+      "Finds the app code each live example needs"
+    ],
+    [
+      "tools/try-check.js",
+      "js",
+      "Runs every live example in a real browser"
+    ],
+    [
+      "tools/compendium-shots.py",
+      "py",
+      "Copies the smoke test's screenshots into the compendium"
+    ],
+    [
+      "eslint.config.mjs",
+      "js",
+      "Linter settings"
+    ],
+    [
+      "package.json",
+      "json",
+      "Scripts and development packages"
+    ],
+    [
+      ".github/workflows/check.yml",
+      "yml",
+      "The GitHub check run on every push"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+/* Visit and anniversary marks on the calendar */
+.cal-d.p1 {
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+}
+.cal-d.p2 {
+  background: var(--rose);
+  color: #fff;
+}
+.cal-d .an {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.cal-d.p2 .an {
+  background: #f3dc95;
+}

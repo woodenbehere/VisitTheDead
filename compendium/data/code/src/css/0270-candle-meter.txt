@@ -1,0 +1,75 @@
+/* Candles in the prayer header */
+/* candle meter in the prayer header: one candle per prayer, lit as each is said */
+.candle-meter {
+  flex: 1 1 0;
+  min-width: 40px;
+  height: 46px;
+  overflow: visible;
+  --wax: #efe5d2;
+  --wax-edge: #cdbd9c;
+  --wax-lit: #fff6e3;
+  --holder: #b89443;
+  --wick: #5a4a36;
+}
+:root[data-theme='dark'] .candle-meter {
+  --wax: #5d5648;
+  --wax-edge: #756c5b;
+  --wax-lit: #efe2c4;
+  --holder: #9c7d3a;
+  --wick: #2a2419;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .candle-meter {
+    --wax: #5d5648;
+    --wax-edge: #756c5b;
+    --wax-lit: #efe2c4;
+    --holder: #9c7d3a;
+    --wick: #2a2419;
+  }
+}
+.candle-meter .hd {
+  fill: var(--holder);
+}
+.candle-meter .cd {
+  fill: var(--wax);
+  stroke: var(--wax-edge);
+  stroke-width: 0.5;
+  transition: fill 0.35s;
+}
+.candle-meter .wk {
+  stroke: var(--wick);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.candle-meter .gl {
+  fill: var(--gold);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.candle-meter .fl {
+  fill: #f2b33d;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.candle-meter .fc {
+  fill: #fff3c4;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.candle-meter .on .cd {
+  fill: var(--wax-lit);
+}
+.candle-meter .on .fl,
+.candle-meter .on .fc {
+  opacity: 1;
+}
+.candle-meter .on .gl {
+  opacity: 0.28;
+}
+.candle-meter.done .cd {
+  fill: var(--gold-soft);
+  stroke: var(--gold);
+}
+.candle-meter.done .gl {
+  opacity: 0.4;
+}

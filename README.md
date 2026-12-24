@@ -4,6 +4,8 @@ Pray for the faithful departed and keep faith with their graves: pin the exact g
 
 Use it: https://woodenbehere.github.io/VisitTheDead/
 
+Read the code: https://woodenbehere.github.io/VisitTheDead/compendium/ (the Code Compendium: every file explained, with chapters, live examples and screenshots)
+
 Jacoby / Parden Web Apps 2026
 
 ## Working on the code

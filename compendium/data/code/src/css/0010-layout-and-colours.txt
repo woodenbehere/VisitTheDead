@@ -1,0 +1,199 @@
+/* Layout and colours */
+/* Layout: one centered column on a phone (two columns on a wide or unfolded screen).
+   Two modes: Loved Ones (today, loved ones, stats, calendar) and Map (every grave you've pinned).
+   Achievements sit below both; prayers open in a sheet. */
+:root {
+  --bg: #f5f1ea; /* warm parchment */
+  --paper: #fffdf9;
+  --ink: #1f2433;
+  --muted: #656b7a;
+  --line: #e3dccf;
+  --marian: #23457d; /* Marian blue */
+  --marian-soft: #e3e9f4;
+  --rose: #6a4a8c;
+  --rose-deep: #45295f;
+  --rose-light: #a68bc6;
+  --rose-soft: #e9e0f2;
+  --glow: rgba(120, 84, 170, 0.45);
+  --bud: #ece6da;
+  --bud-edge: #b3aa9a;
+  --sepal: #7d9a7c;
+  --gold: #c9a24a;
+  --gold-text: #94701c; /* deeper gold so text stays readable in light mode */
+  --gold-ink: #6f5418;
+  --gold-soft: #f4e9cb;
+  --shadow: 0 1px 2px rgba(31, 36, 51, 0.06), 0 8px 24px rgba(31, 36, 51, 0.07);
+  --note: #fbf0da;
+  --note-ink: #6a5520;
+  --f-display: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, serif;
+  --f-body: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --f-ui: 'Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1424;
+    --paper: #161f33;
+    --ink: #ece9e2;
+    --muted: #a1a7b6;
+    --line: #2a344c;
+    --marian: #93b2e8;
+    --marian-soft: #1f2b45;
+    --rose: #b08fd8;
+    --rose-deep: #6a4a8c;
+    --rose-light: #cdb7ea;
+    --rose-soft: #2f2645;
+    --glow: rgba(176, 143, 216, 0.5);
+    --bud: #232c42;
+    --bud-edge: #58637d;
+    --sepal: #6f8f74;
+    --gold: #d7b462;
+    --gold-text: #d7b462;
+    --gold-ink: #2b2008;
+    --gold-soft: #3a3018;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --note: #2c2614;
+    --note-ink: #e6d39c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0e1424;
+  --paper: #161f33;
+  --ink: #ece9e2;
+  --muted: #a1a7b6;
+  --line: #2a344c;
+  --marian: #93b2e8;
+  --marian-soft: #1f2b45;
+  --rose: #b08fd8;
+  --rose-deep: #6a4a8c;
+  --rose-light: #cdb7ea;
+  --rose-soft: #2f2645;
+  --glow: rgba(176, 143, 216, 0.5);
+  --bud: #232c42;
+  --bud-edge: #58637d;
+  --sepal: #6f8f74;
+  --gold: #d7b462;
+  --gold-text: #d7b462;
+  --gold-ink: #2b2008;
+  --gold-soft: #3a3018;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --note: #2c2614;
+  --note-ink: #e6d39c;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 760px) {
+  .wrap {
+    max-width: 1040px;
+    padding-left: max(28px, env(safe-area-inset-left, 0px));
+    padding-right: max(28px, env(safe-area-inset-right, 0px));
+  }
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+body[data-mode='loved'] .only-map,
+body[data-mode='map'] .only-loved {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--marian);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.eyebrow {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 500;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.05;
+  margin: 4px 0 0;
+  text-wrap: balance;
+  color: var(--marian);
+}
+.theme-btn {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--paper);
+  background: var(--marian);
+  border-color: var(--marian);
+  font-weight: 500;
+  padding: 0 14px;
+}
+.lock-btn {
+  padding: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--marian);
+}
+.head-btns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

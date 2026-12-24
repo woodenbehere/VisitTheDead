@@ -1,0 +1,60 @@
+/* V. | R. bold */
+/* Leader | All switch: the chosen voice's words in bold; parts said together are bold either way */
+.role-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--bg);
+}
+.role-btn button {
+  border: none;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  min-width: 44px;
+  min-height: 34px;
+  border-radius: 99px;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.role-btn button[aria-pressed='true'] {
+  background: var(--rose);
+  color: #fff;
+}
+.bible-btn button {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 9px;
+  min-width: 40px;
+}
+.bible-btn button[aria-pressed='true'] {
+  background: var(--marian);
+  color: var(--paper);
+}
+@media (max-width: 560px) {
+  .sheet-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
+#prayBody.role-leader :is(.ld, .tg),
+#prayBody.role-all :is(.al, .tg) {
+  font-weight: 600;
+}
+#prayBody.role-leader .al,
+#prayBody.role-all .ld {
+  opacity: 0.72;
+}
+#prayOverlay .sheet {
+  height: 92%;
+} /* steady height, so the page doesn't resize as sections open and close */

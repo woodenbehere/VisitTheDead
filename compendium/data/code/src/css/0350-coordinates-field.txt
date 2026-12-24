@@ -1,0 +1,31 @@
+/* Coordinates field and pin messages */
+.coord-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.coord-row input {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-family: var(--f-ui);
+  font-size: 16px;
+}
+.coord-row .btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: 15px;
+  flex: none;
+}
+.pin-status .err {
+  color: var(--rose);
+  font-weight: 600;
+}
+:root[data-theme='dark'] .pin-status .err {
+  color: var(--rose-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .pin-status .err {
+    color: var(--rose-light);
+  }
+}

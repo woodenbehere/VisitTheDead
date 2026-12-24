@@ -1,0 +1,65 @@
+/* Walk to the grave */
+/* find the grave */
+.find-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.compass {
+  width: min(58vw, 230px);
+  height: min(58vw, 230px);
+  position: relative;
+  margin: 6px auto 2px;
+}
+.compass svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.compass .ring {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.compass .tick {
+  stroke: var(--bud-edge);
+  stroke-width: 1.5;
+}
+.compass .north {
+  fill: var(--rose);
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 13px;
+  text-anchor: middle;
+}
+.compass .arrow {
+  fill: var(--marian);
+  stroke: var(--paper);
+  stroke-width: 2;
+  transition: transform 0.25s;
+}
+.compass.here .arrow,
+.compass.ontrack .arrow {
+  fill: var(--gold);
+}
+.find-dist {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--marian);
+}
+.find-sub {
+  font-family: var(--f-ui);
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 20px;
+}
+.find-here {
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--gold-text);
+}

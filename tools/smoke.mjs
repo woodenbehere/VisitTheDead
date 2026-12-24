@@ -102,7 +102,16 @@ for (const width of [344, 390, 884])
         problems.push(`${tag}: ${what}: ${e.message.split('\n')[0]}`);
       }
     };
-    const shot = async (name, full) => pg.screenshot({ path: path.join(OUT, `${tag}-${name}.png`), fullPage: !!full });
+    const shot = async (name, full) => {
+      // The app's coordinate examples name a real place; screenshots show the made-up sample spot instead.
+      await pg.evaluate(() => {
+        const swap = t => t.replace(/30\.84712, -93\.28851/g, '27.50012, -90.50034').replace(/30°50′49\.6″N 93°17′18\.6″W/g, '27°30′00.4″N 90°30′01.2″W').replace(/30 50\.827 N, 93 17\.311 W/g, '27 30.007 N, 90 30.020 W');
+        const c = document.getElementById('fCoord');
+        if (c) c.placeholder = swap(c.placeholder);
+        for (const el of document.querySelectorAll('#editOverlay .hint, .pin-status')) if (/93/.test(el.innerHTML)) el.innerHTML = swap(el.innerHTML);
+      }).catch(() => {});
+      return pg.screenshot({ path: path.join(OUT, `${tag}-${name}.png`), fullPage: !!full });
+    };
     const tap = sel => pg.evaluate(s => document.querySelector(s).click(), sel);
     await pg.goto(URL0);
     await pg.waitForTimeout(300);
@@ -244,6 +253,15 @@ for (const width of [344, 390, 884])
     });
     await shot('14-share');
     await pg.evaluate(() => hide('shareLOverlay'));
+    await step('the PIN screen (Set a PIN, then Cancel)', async () => {
+      await tap('#changePinBtn');
+      await pg.waitForTimeout(250);
+      if (await pg.evaluate(() => $('lockScreen').hidden)) throw new Error('Set a PIN did not show the PIN screen');
+      await shot('15-pin');
+      await tap('#lockCancel');
+      await pg.waitForTimeout(200);
+      if (!(await pg.evaluate(() => $('lockScreen').hidden))) throw new Error('Cancel did not close the PIN screen');
+    });
     await ctx.close();
     n++;
   }

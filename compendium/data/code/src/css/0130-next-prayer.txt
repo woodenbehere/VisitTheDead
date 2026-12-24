@@ -1,0 +1,50 @@
+/* Next prayer box */
+/* next prayer under the decade you're on */
+.prayer ol > li > .next-slot {
+  margin-left: -22px;
+} /* span the full width, centred, not just the list's indent */
+.next-prayer {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--marian-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: -2px 0 14px;
+  max-width: none;
+}
+.next-prayer .np-label {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marian);
+  font-weight: 600;
+}
+.next-prayer .np-hint {
+  float: right;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+.next-prayer .np-of {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+.next-prayer p {
+  margin: 4px 0 0;
+}
+.next-prayer p + p {
+  margin-top: 8px;
+}
+.next-prayer p {
+  font-size: calc(17.5px * var(--ps, 1));
+  line-height: 1.6;
+}
+.next-prayer p::first-letter {
+  color: inherit;
+}
