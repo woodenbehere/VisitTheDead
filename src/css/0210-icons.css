@@ -1,0 +1,25 @@
+/* Icons */
+/* icons drawn like the prayer icons */
+.ico .hp-o,
+.ico .hp-i {
+  fill: transparent;
+  stroke: var(--bud-edge);
+  stroke-width: 2;
+}
+.ico .hp-c {
+  fill: none;
+  stroke: var(--bud-edge);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.ico.on .hp-o {
+  fill: var(--rose);
+  stroke: var(--rose-deep);
+}
+.ico.on .hp-i {
+  fill: var(--rose-light);
+  stroke: var(--rose-deep);
+}
+.ico.on .hp-c {
+  stroke: var(--paper);
+}

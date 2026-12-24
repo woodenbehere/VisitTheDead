@@ -1,0 +1,4 @@
+/* Visited tile on an anniversary */
+.set-pick.visited.anniv .sp-state {
+  color: var(--paper);
+}

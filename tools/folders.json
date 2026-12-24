@@ -1,0 +1,14 @@
+{
+  "data": "the words: prayers for the dead in English and Latin, readings and the De Profundis",
+  "core": "setup, saved data, dates, photo storage, loved ones and visits, icons, the season, and render() which redraws the screen",
+  "home": "the Loved Ones home screen: today card, loved ones list, stats",
+  "calendar": "the visit calendar, its day pop-up, and Mark a visit",
+  "visits": "editing a visit (date, people, photos, note) and the photo viewer",
+  "map": "maps (Leaflet), grave pins, Navigate, distance, typed coordinates, and the Map view",
+  "graves": "a loved one's page, sharing one grave by link, adding and pinning a grave, walking to it",
+  "achievements": "achievements and their medals",
+  "prayers": "the prayers sheet: sections, icon rows, next-prayer box, candles, resume, swipe and controller",
+  "ui": "shared pieces: confirm box, reflections, overlays, toast, falling light, theme",
+  "sharing": "sharing loved ones with family as a file, and adding them from one",
+  "app": "backup and restore, install button, PIN lock, start-up"
+}

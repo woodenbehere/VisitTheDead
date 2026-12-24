@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#23457d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Visit the Dead">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Visit the Dead</title>
+<script>/* No PIN set: hide the PIN screen before anything is drawn, so it never flashes on opening */
+try{if(!localStorage.getItem("visitdead-pin"))document.documentElement.classList.add("no-pin")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap">
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body class="locked" data-mode="loved">
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Pray for the Faithful Departed</div>
+      <h1>Visit the Dead</h1>
+    </div>
+    <div class="head-btns">
+      <button class="theme-btn install-btn" id="installBtn" hidden aria-label="Install this app on your home screen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Install</span>
+      </button>
+      <button class="theme-btn lock-btn" id="lockNowBtn" aria-label="Lock the page" title="Lock">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="theme-btn" id="themeBtn" aria-label="Change light or dark mode">Auto</button>
+    </div>
+  </header>
+
+  <div class="modes" role="group" aria-label="Choose a view">
+    <button id="modeLoved" aria-pressed="true">Loved Ones</button>
+    <button id="modeMap" aria-pressed="false">Map</button>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <!-- Loved Ones -->
+      <section class="card only-loved" id="todayCard" aria-live="polite"></section>
+      <div class="indul only-loved" id="indulNote" hidden></div>
+      <section class="card only-loved" id="lovedCard"></section>
+      <section class="card only-loved" id="statsCard">
+        <h2>Your Visits</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <!-- Map -->
+      <section class="card only-map" id="mapCard">
+        <div class="intent-row"><h2>Resting Places</h2><span class="meta" id="mapCount"></span></div>
+        <div class="map tall" id="mainMap"></div>
+        <div class="map-tools"><button class="btn" id="mapFitBtn">Show all graves</button><button class="btn" id="mapMeBtn">Where am I?</button></div>
+        <p class="hint" style="margin:0">Tap a grave’s name to see it, pray for them, or walk to the exact stone. Switch between Satellite and Map with the layers button.</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card only-loved" id="calCard"></section>
+      <section class="card only-map" id="nearCard">
+        <h2>Nearest to You</h2>
+        <p class="meta" id="nearMeta" style="margin:0">Tap “Where am I?” to see how far each grave is.</p>
+        <ul class="nearest" id="nearList"></ul>
+      </section>
+      <section class="card" id="badgeCard">
+        <div class="intent-row"><h2>Achievements</h2><span class="meta" id="badgeCount"></span></div>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sync">Your loved ones and visits are saved on this phone.
+    <div style="display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center;margin-top:4px">
+      <button class="link-btn" id="exportBtn">Save a backup</button>
+      <button class="link-btn" id="importBtn">Restore a backup</button>
+      <button class="link-btn" id="changePinBtn">Set a PIN</button>
+      <button class="link-btn" id="clearHistBtn" style="color:var(--rose)">Clear history</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <input type="file" id="lovedFile" accept=".json,application/json" hidden>
+    </div></div>
+
+  <footer class="site-foot">
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v@@VERSION@@</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Visit%20the%20Dead" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+  </footer>
+</div>
+
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <svg class="lock-medal" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#45295f"/><path d="M19,52 V27 C19,17 25,12 32,12 C39,12 45,17 45,27 V52Z" fill="#f7f1e6"/><path d="M32,19 V41 M25,26 H39" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/><rect x="13" y="51" width="38" height="4" rx="2" fill="#7d9a7c"/></svg>
+    <h2 id="lockTitle">Enter your PIN</h2>
+    <p class="noscript-note" id="noJsNote">This preview can’t run Visit the Dead. On an iPhone, open it from a web address in Safari instead of from Files, Messages or Mail.</p>
+    <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+    <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="ghost" id="lockCancel" style="visibility:hidden">Cancel</button><button data-k="0">0</button><button class="ghost" data-k="del" aria-label="Delete last digit">⌫</button>
+    </div>
+    <div class="lock-foot" id="lockFoot"><button class="link-btn" id="forgotBtn" hidden>Forgot PIN?</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="prayOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
+    <div class="sheet-head pray-head"><h3 id="prayTitle">Prayers for the Dead</h3><svg id="candleMeter" class="candle-meter" viewBox="0 0 100 44" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Prayer progress"></svg><button class="gear-btn" id="settingsBtn" aria-label="Prayer settings" aria-expanded="false" aria-controls="settingsPop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="close" id="prayClose" aria-label="Close prayers">×</button>
+      <div class="settings-pop" id="settingsPop" role="dialog" aria-label="Prayer settings" hidden>
+        <div class="set-row"><span class="set-label">Language<small>Prayers in English or Latin</small></span><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div>
+        <div class="set-row"><span class="set-label">Scripture<small id="bibleNote">Douay-Rheims or World English Bible</small></span><div class="role-btn bible-btn" id="bibleBtn" role="group" aria-label="Bible for the psalm and reading"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div></div>
+        <div class="set-row"><span class="set-label">Bold text<small>V. the leader’s parts, R. everyone’s</small></span><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div></div>
+        <div class="set-row"><span class="set-label">Text size<small>Prayer text</small></span><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div></div>
+      </div>
+    </div>
+    <div id="prayBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="loOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loTitle">
+    <div class="sheet-head"><h3 id="loTitle">Loved one</h3><button class="close" id="loClose" aria-label="Close">×</button></div>
+    <div id="loBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="editOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="sheet-head"><h3 id="editTitle">Add a loved one</h3><button class="close" id="editClose" aria-label="Close without saving">×</button></div>
+    <div class="field" style="margin-top:0"><label class="label" for="fName">Name</label><input type="text" id="fName" autocomplete="off" placeholder="As it reads on the headstone"></div>
+    <div class="field-row">
+      <div class="field"><label class="label" for="fRel">Relationship</label><select id="fRel"></select></div>
+      <div class="field"><label class="label" for="fSex">Pray for</label><select id="fSex"><option value="m">Him</option><option value="f">Her</option></select></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label class="label" for="fBorn">Born</label><input type="date" id="fBorn"></div>
+      <div class="field"><label class="label" for="fDied">Died</label><input type="date" id="fDied"></div>
+    </div>
+    <div class="field"><label class="label" for="fCem">Cemetery</label><input type="text" id="fCem" autocomplete="off" placeholder="e.g. St. Mary’s Catholic Cemetery"></div>
+    <div class="field"><label class="label" for="fPlot">Section, row or plot</label><input type="text" id="fPlot" autocomplete="off" placeholder="e.g. Section B, Row 4, near the oak"></div>
+    <div class="field">
+      <span class="label">Exact grave</span>
+      <div class="map" id="editMap"></div>
+      <div class="map-tools"><button class="btn primary" id="pinHereBtn">Use my location</button><button class="link-btn danger-link" id="pinClearBtn" hidden>Remove pin</button></div>
+      <div class="coord-row"><label class="label" for="fCoord" style="flex-basis:100%">Coordinates</label><input type="text" id="fCoord" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="30.84712, -93.28851"><button class="btn" id="coordBtn">Set pin</button></div>
+      <p class="hint" style="margin:0">Latitude then longitude, in decimal (30.84712, -93.28851) or degrees, minutes, seconds (30°50′49.6″N 93°17′18.6″W). Degrees and decimal minutes work too (30 50.827 N, 93 17.311 W).</p>
+      <p class="pin-status" id="pinStatus">Stand at the headstone and tap Use my location, then drag the pin onto the exact stone. You can also tap the map to place it.</p>
+    </div>
+    <div class="field"><span class="label">Photo of the headstone</span>
+      <span class="hint" id="photoMiss" hidden style="color:var(--rose)">The saved photo is missing from this phone. Add it again below.</span>
+      <div class="photo-row"><img class="photo-prev" id="photoPrev" alt="" hidden><button class="btn" id="photoBtn">Add a photo</button><button class="link-btn danger-link" id="photoDel" hidden>Remove</button></div>
+      <input type="file" id="photoFile" accept="image/*" hidden>
+    </div>
+    <div class="field"><label class="label" for="fNotes">Notes</label><textarea id="fNotes" placeholder="Directions, what’s carved on the stone, flowers they loved…" style="min-height:80px"></textarea></div>
+    <div class="row" style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="editCancel" style="flex:1">Cancel</button><button class="btn primary" id="editSave" style="flex:1">Save</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="findOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="findTitle">
+    <div class="sheet-head"><h3 id="findTitle">Find the grave</h3><button class="close" id="findClose" aria-label="Close">×</button></div>
+    <div class="find-wrap">
+      <div class="compass" id="compass"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle class="ring" r="92"/><g id="compassDial"></g><g id="arrowG"><path class="arrow" d="M0,-52 L24,34 L0,20 L-24,34Z"/></g></svg></div>
+      <div class="find-dist" id="findDist">…</div>
+      <div class="find-sub" id="findSub">Finding your location…</div>
+      <button class="link-btn" id="compassBtn" hidden>Turn on the compass</button>
+    </div>
+    <div class="map" id="findMap" style="margin-top:8px"></div>
+    <div class="act-grid"><button class="btn" id="findDirBtn">Navigate</button><button class="btn primary" id="findPrayBtn">Pray here</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="markOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="markTitle">
+    <h3 id="markTitle">Mark a visit</h3>
+    <p class="meta" id="markMeta" style="margin:6px 0 8px"></p>
+    <div class="field" style="margin:0 0 12px"><label class="label" for="markDate">Date of the visit</label><input type="date" id="markDate"><span class="hint">Any day in the past, as far back as you need.</span></div>
+    <div class="seg" id="markKind" role="group" aria-label="What did you do?"><button data-k="visit" aria-pressed="true">Visited the grave</button><button data-k="prayer" aria-pressed="false">Prayed from home</button></div>
+    <div class="label" style="margin-top:14px">For whom</div>
+    <ul class="check-list" id="markWho"></ul>
+    <div class="row"><button class="btn" id="markCancel">Cancel</button><button class="btn gold" id="markGo">Mark it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="sheet dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText" style="margin:8px 0 0"></p>
+    <div class="row"><button class="btn" id="confirmNo">Keep it</button><button class="btn rose" id="confirmYes">Unmark</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="calDayOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><div class="popup-day" id="calDayTitle">Today</div><button class="close" id="calDayClose" aria-label="Close">×</button></div>
+    <p class="meta" id="calDayMeta" style="margin:0"></p>
+    <ul class="r-list" id="calDayList"></ul>
+    <div class="refl-preview" id="calDayRefl" hidden><span class="label"><svg width="13" height="13" viewBox="-8 -8 16 16" aria-hidden="true"><polygon class="refl-star" points="0.00,-7.50 1.88,-2.59 7.13,-2.32 3.04,0.99 4.41,6.07 0.00,3.20 -4.41,6.07 -3.04,0.99 -7.13,-2.32 -1.88,-2.59"/></svg> Your reflection</span><p id="calDayReflText"></p></div>
+    <div class="row"><button class="btn gold" id="calDayReflBtn">Add reflection</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayAdd">Mark a visit this day</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="installOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <h3 id="installTitle">Add to your home screen</h3>
+    <p class="meta" style="margin:6px 0 14px">Visit the Dead opens like an app, works offline, and keeps your loved ones and visits on this phone.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <div class="row"><button class="btn primary" id="installDone">Got it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="reflOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="reflTitle">
+    <h3 id="reflTitle">Reflection</h3>
+    <p class="meta" id="reflMeta" style="margin:4px 0 12px"></p>
+    <label class="label" for="reflText">What stays with you from today?</label>
+    <textarea id="reflText" class="notepad" placeholder="A memory, something you told them, a grace you asked for…"></textarea>
+    <div class="row"><button class="btn" id="reflCancel">Cancel</button><button class="btn primary" id="reflSave">Save reflection</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="link-btn" id="reflDelete" style="color:var(--rose)" hidden>Delete reflection</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="shareLOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="shareLTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><h3 id="shareLTitle">Share loved ones</h3><button class="close" id="shareLClose" aria-label="Close">×</button></div>
+    <p class="meta" style="margin:0 0 8px">Makes a file with only their names, dates, cemeteries, exact graves and grave notes, for family who use Visit the Dead. Your visits, prayers, visit photos and notes, and reflections stay private.</p>
+    <div class="intent-row"><span class="label">Who to share</span><button class="link-btn" id="shareLAll">Select all</button></div>
+    <ul class="check-list" id="shareLWho"></ul>
+    <label class="check-list" style="display:flex;align-items:center;gap:12px;min-height:50px;margin-top:10px;font-family:var(--f-ui);font-size:15px;cursor:pointer"><input type="checkbox" id="shareLPhotos" checked style="width:22px;height:22px;accent-color:var(--rose)">Include headstone photos</label>
+    <div class="row"><button class="btn" id="shareLCancel">Cancel</button><button class="btn primary" id="shareLGo">Share file</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="impLOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="impLTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><h3 id="impLTitle">Add loved ones</h3><button class="close" id="impLClose" aria-label="Close">×</button></div>
+    <p class="meta" id="impLMeta" style="margin:0 0 8px"></p>
+    <ul class="check-list" id="impLWho"></ul>
+    <div class="row"><button class="btn" id="impLCancel">Cancel</button><button class="btn primary" id="impLGo">Add them</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="memOverlay" hidden style="z-index:40">
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="memTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><h3 id="memTitle">Memories of this visit</h3><button class="close" id="memClose" aria-label="Close">×</button></div>
+    <p class="meta" id="memMeta" style="margin:0 0 10px"></p>
+    <div class="field" style="margin:0"><label class="label" for="memDate">Date of the visit</label><input type="date" id="memDate"></div>
+    <div class="seg" id="memKind" role="group" aria-label="What did you do?" style="margin-top:12px"><button data-k="visit" aria-pressed="true">Visited the grave</button><button data-k="prayer" aria-pressed="false">Prayed from home</button></div>
+    <div class="label" style="margin-top:14px">For whom</div>
+    <ul class="check-list" id="memWho"></ul>
+    <div class="label" style="margin:16px 0 6px">Photos</div>
+    <div class="mem-grid" id="memGrid"></div>
+    <div class="row" style="display:flex;gap:10px;margin-top:10px"><button class="btn primary" id="memCamBtn" style="flex:1">Take a photo</button><button class="btn" id="memLibBtn" style="flex:1">Choose photos</button></div>
+    <input type="file" id="memCam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="memLib" accept="image/*" multiple hidden>
+    <div class="field"><label class="label" for="memNote">A note about this visit</label><textarea id="memNote" class="notepad" style="min-height:130px" placeholder="Flowers you left, who came along, what you told them…"></textarea></div>
+    <div class="row"><button class="btn primary" id="memSave">Save</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="memDel" style="color:var(--rose);border-color:var(--rose)">Delete this visit</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="photoOverlay" hidden style="z-index:60;align-items:center;background:rgba(5,8,14,.92)">
+  <div class="viewer" role="dialog" aria-modal="true" aria-label="Photo">
+    <img id="viewImg" alt="">
+    <div class="viewer-bar"><span id="viewCap"></span><span><button class="link-btn" id="viewDel" style="color:#f0b4c0">Delete</button><button class="link-btn" id="viewClose" style="color:#fff">Close</button></span></div>
+  </div>
+</div>
+
+<div class="overlay" id="badgeOverlay" hidden style="align-items:center;z-index:130">
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="badgeTitle" style="text-align:center;max-width:380px;border-radius:24px;margin:16px">
+    <div class="label" id="badgeEyebrow" style="color:var(--rose)">Achievement</div>
+    <div class="badge-big" id="badgeBig"></div>
+    <h3 id="badgeTitle">First Visit</h3>
+    <p class="meta" id="badgeText" style="margin:6px 0 0;font-size:14px"></p>
+    <div class="row"><button class="btn primary" id="badgeOk">Thanks be to God</button></div>
+  </div>
+</div>
+
+<script>
+/*@@JS@@*/</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Less motion when the phone asks for it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

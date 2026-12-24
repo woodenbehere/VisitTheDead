@@ -1,0 +1,26 @@
+/* Nearest to You list */
+.nearest {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nearest li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+.nearest li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.nearest .r-main {
+  font-family: var(--f-body);
+  font-size: 18px;
+}
+.nearest .r-sub {
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  color: var(--muted);
+}

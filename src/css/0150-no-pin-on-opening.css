@@ -1,0 +1,9 @@
+/* No PIN screen flash when no PIN is set */
+html.no-pin #lockScreen {
+  display: none;
+}
+html.no-pin body.locked .wrap {
+  filter: none;
+  pointer-events: auto;
+  user-select: auto;
+}

@@ -1,0 +1,37 @@
+/* Pray-for tiles on the Today card */
+/* today card: loved-one picks (same as the four mystery picks) */
+.set-picks.lov {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+.set-pick .sp-name {
+  font-size: 15.5px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.set-pick.prayed .hp-c {
+  stroke: var(--paper);
+}
+.set-pick.visited {
+  background: var(--rose);
+  border-color: var(--rose-deep);
+}
+.set-pick.visited .hp-o {
+  fill: var(--paper);
+  stroke: var(--paper);
+}
+.set-pick.visited .hp-i {
+  fill: var(--rose-light);
+  stroke: var(--paper);
+}
+.set-pick.visited .hp-c {
+  stroke: var(--rose-deep);
+}
+.set-pick.visited .sp-name,
+.set-pick.visited .sp-state {
+  color: var(--paper);
+  font-weight: 600;
+}
+.set-pick.anniv .sp-state {
+  color: var(--gold-text);
+  font-weight: 600;
+}

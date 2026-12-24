@@ -1,0 +1,14 @@
+/* Photo missing tiles */
+.mem-ph.missing {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+}
+.mem-ph .miss {
+  font-family: var(--f-ui);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px;
+}

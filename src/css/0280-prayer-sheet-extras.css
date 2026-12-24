@@ -1,0 +1,48 @@
+/* Praying-for box, reading choice, finish buttons */
+@media (max-width: 380px) {
+  .pray-head .gear-btn,
+  .pray-head .close {
+    width: 40px;
+    height: 40px;
+  }
+}
+.pray-intent {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.pray-intent .pi-ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.pray-intent .pi-ico svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pray-intent .pi-body {
+  min-width: 0;
+}
+.pray-intent .pi-body p {
+  margin: 2px 0 0;
+}
+.read-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.read-pick select {
+  min-height: 44px;
+  font-size: 15px;
+}
+.done-box .row2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+.done-box .row2 .btn {
+  flex: 1 1 150px;
+}
