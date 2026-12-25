@@ -22,6 +22,10 @@ document.querySelectorAll('.overlay').forEach(o =>
       closeMem();
       return;
     }
+    if (o.id === 'confirmOverlay') {
+      $('confirmNo').click(); // same as Cancel, so the screen you came from comes back
+      return;
+    }
     o.hidden = true;
   })
 );
@@ -32,12 +36,12 @@ document.addEventListener('keydown', e => {
   if (!$('findOverlay').hidden) closeFind();
   if (!$('editOverlay').hidden) stopPinWatch();
   for (const id of [
-    'photoOverlay',
     'badgeOverlay',
+    'confirmOverlay',
+    'photoOverlay',
     'shareLOverlay',
     'impLOverlay',
     'memOverlay',
-    'confirmOverlay',
     'reflOverlay',
     'markOverlay',
     'calDayOverlay',
@@ -49,6 +53,8 @@ document.addEventListener('keydown', e => {
   ])
     if (!$(id).hidden) {
       if (id === 'memOverlay') closeMem();
+      else if (id === 'confirmOverlay') $('confirmNo').click();
+      else if (id === 'editOverlay') closeEdit();
       else hide(id);
       break;
     }
@@ -63,6 +69,11 @@ function toast(msg) {
     document.body.appendChild(t);
   }
   t.textContent = msg;
+  // over an open sheet, show it at the top, clear of the sheet's buttons at the bottom
+  t.classList.toggle(
+    'top',
+    [...document.querySelectorAll('.overlay')].some(o => !o.hidden)
+  );
   t.hidden = false;
   clearTimeout(toastT);
   toastT = setTimeout(() => (t.hidden = true), 3200);

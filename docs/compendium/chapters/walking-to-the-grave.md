@@ -73,4 +73,4 @@ svg(`<svg viewBox="0 0 600 100" width="600"><line x1="0" x2="600" y1="60" y2="60
 
 ## Being "here"
 
-Within the GPS's own accuracy of the grave, the distance becomes **You're here** and the line under it "At Rose's grave". Walking away and back is fine: the GPS watch runs until the screen is closed ([[closeFind]]), which also stops the compass. The screen isn't kept awake, so a phone that dims and locks mid-walk stops updating until it's woken.
+Within the GPS's own accuracy of the grave, the distance becomes **You're here** and the line under it "At Rose's grave". Walking away and back is fine: the GPS watch runs until the screen is closed ([[closeFind]]), which also stops the compass. Meanwhile the screen is kept on where the browser allows (a screen wake lock, [[keepAwake]]), since a phone that dims and locks mid-walk would stop updating.

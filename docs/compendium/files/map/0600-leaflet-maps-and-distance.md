@@ -36,7 +36,7 @@ Without Leaflet it writes a note instead: the map needs an internet connection t
 **`meIcon()`**: you, as a blue dot.
 
 @@ isIOS
-**`isIOS`**: whether this is an iPhone or iPad (newer iPads say they're a Mac but have a touch screen).
+**`isIOS`**: whether this is Safari on an iPhone or iPad, for the install steps. Only that Safari has `navigator.standalone`, so its presence on a touch screen is a sturdier sign than the device's name (a newer iPad calls itself a Mac). The name in the user agent stays as a fallback.
 
 @@ navUrl
 **`navUrl(l)`**: a Google Maps address that starts turn-by-turn driving directions from wherever you are (`dir_action=navigate`) to the exact grave, or to the cemetery by name when the grave isn't pinned. On a phone with Google Maps installed, the app opens.

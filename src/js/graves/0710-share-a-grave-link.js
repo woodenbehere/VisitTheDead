@@ -49,30 +49,53 @@ function checkHashImport() {
     return;
   }
   if (!d || !d.n) return;
+  // the link's short names, in the form a family file uses
+  const p = {
+    name: d.n,
+    sex: d.s,
+    relation: d.r,
+    born: d.b,
+    died: d.d,
+    cemetery: d.c,
+    plot: d.p,
+    notes: d.no,
+    lat: d.la,
+    lng: d.lo,
+    acc: d.ac,
+  };
+  const dup = findSame(p);
+  if (dup && sureSame(dup, p)) {
+    // already in the list: offer only what's missing
+    const fill = fillsFor(dup, p);
+    if (!fill.length) {
+      openLo(dup.id);
+      toast(`${dup.name} is already in your list`);
+      return;
+    }
+    confirmBox(
+      `${dup.name} is already in your list`,
+      `The link has the ${fill.map(f => FILL_NAMES[f]).join(', ')}, which you don’t have yet. Nothing you’ve entered is changed.`,
+      'Fill in',
+      async () => {
+        await fillLoved(dup, p, fill);
+        save();
+        if (mainMap) mainMap._fitted = 0;
+        render();
+        evalBadges(true);
+        openLo(dup.id);
+        toast(`${dup.name} updated`);
+      },
+      null,
+      'primary'
+    );
+    return;
+  }
   confirmBox(
-    `Add ${d.n}?`,
-    `${[d.c, d.p].filter(Boolean).join(', ') || 'Shared with you'}${typeof d.la === 'number' ? ' · exact grave pinned' : ''}. They’ll be added to your loved ones on this phone.`,
+    `Add ${String(d.n).slice(0, 120)}?`,
+    `${[d.c, d.p].filter(Boolean).join(', ') || 'Shared with you'}${filePin(p) ? ' · exact grave pinned' : ''}.${dup ? ' Someone of the same name is already in your list; this adds a separate person.' : ''} They’ll be added to your loved ones on this phone.`,
     'Add',
     () => {
-      const l = {
-        id: uidGen(),
-        name: String(d.n).slice(0, 120),
-        sex: d.s === 'f' ? 'f' : 'm',
-        relation: d.r || 'Other',
-        born: d.b || '',
-        died: d.d || '',
-        cemetery: d.c || '',
-        plot: d.p || '',
-        notes: d.no || '',
-        photo: false,
-        createdAt: new Date().toISOString(),
-      };
-      if (typeof d.la === 'number' && typeof d.lo === 'number') {
-        l.lat = d.la;
-        l.lng = d.lo;
-        l.acc = d.ac || 0;
-        l.pinnedAt = new Date().toISOString();
-      }
+      const l = newLovedFrom(p);
       state.loved.push(l);
       save();
       render();

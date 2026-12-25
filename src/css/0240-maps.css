@@ -107,3 +107,11 @@
     color: #7fd19f !important;
   }
 }
+/* the layers button: drawn here, so it shows even before Leaflet's own images have been fetched (offline) */
+.leaflet-control-layers-toggle,
+.leaflet-retina .leaflet-control-layers-toggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2345295f' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 8.5 12 14l10-5.5z' fill='%23cdb7ea'/%3E%3Cpath d='m2 12.5 10 5.5 10-5.5M2 16.5 12 22l10-5.5'/%3E%3C/svg%3E") !important;
+  background-size: 24px 24px !important; /* Leaflet's stylesheet loads later and would otherwise win */
+  background-repeat: no-repeat;
+  background-position: center;
+}

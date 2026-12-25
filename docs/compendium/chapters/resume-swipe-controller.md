@@ -29,8 +29,9 @@ Added by another chat (v7 to v10), so a DualSense or any standard controller can
 |---|---|
 | ✕, or D-pad → | Next prayer (like a swipe left); closes an achievement card |
 | ○, or D-pad ← | Back one prayer |
+| △ | At the end: chooses **From home** |
 | Right stick, or holding D-pad ↑ ↓ | Scrolls whatever is too long for the screen |
 
 It only acts with the prayers sheet on top, never while typing, and browsers only report a controller after its first button press. Some phones also turn a controller's buttons into key presses or clicks; presses within a quarter of a second of each other are counted once.
 
-At the very end, ✕ is meant to press the finish button, but it looks for one with the id `finishBtn`, which this app doesn't have (it has **At the grave** and **From home**), so at the end ✕ does nothing. See [Optimizations & corrections](#/issues).
+At the very end, finishing takes two presses, so one stray press can't record a visit ([[padStep]]): ✕ chooses **At the grave** (outlined in gold, and a toast says what's next) and ✕ again presses it; △ chooses **From home** instead; ○ un-chooses.

@@ -29,7 +29,7 @@ function earnedDates() {
     for (const n of [3, 7, 30]) if (run === n && !e['streak' + n]) e['streak' + n] = m[k][0].at;
   }
   {
-    const wk = k => Math.floor((fromDk(k) - new Date(1970, 0, 4)) / (7 * 86400000));
+    const wk = k => Math.floor(daysBetween('1970-01-04', k) / 7); // weeks from a Sunday, in whole days, so daylight saving can't shift them
     let r = 0,
       p = null;
     for (const v of V) {
@@ -53,8 +53,8 @@ function earnedDates() {
   }
   for (const v of V) {
     const L = v.ids.map(lovedById).filter(Boolean);
-    if (!e.anniv && L.some(l => l.died && l.died.slice(5) === v.day.slice(5))) e.anniv = v.at;
-    if (!e.bday && L.some(l => l.born && l.born.slice(5) === v.day.slice(5))) e.bday = v.at;
+    if (!e.anniv && L.some(l => annivOn(l.died, v.day))) e.anniv = v.at;
+    if (!e.bday && L.some(l => annivOn(l.born, v.day))) e.bday = v.at;
     const md = v.day.slice(5);
     if (!e.allSouls && md === '11-02') e.allSouls = v.at;
     if (!e.christmas && (md >= '12-25' || md === '01-01')) e.christmas = v.at;

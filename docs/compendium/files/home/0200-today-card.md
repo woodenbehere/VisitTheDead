@@ -9,7 +9,7 @@ The first card: what today is, what's been done, and the quickest ways to pray o
 **`drawToday(st)`** gets the [[stats]] already worked out by [[render]]. First it gathers what the card needs:
 
 - today's visits and prayers (`list`), the [[season]], and loved ones whose **anniversary of death** is today ([[anniversaries]]);
-- **coming up**: anniversaries in the next 14 days, nearest first. A date already past this year is moved to next year before counting.
+- **coming up**: anniversaries in the next 14 days, nearest first, each on its day this year ([[annivIn]], so February 29 counts as the 28th in other years). A date already past this year is moved to next year before counting.
 
 @@ drawToday / let title
 **The heading.** In order of priority:

@@ -1,19 +1,31 @@
 /* The month calendar and the day pop-up */
 /* ---------- calendar ---------- */
 let calMonth = null;
+// The first day of the week, from the phone's language and region (0 = Sunday, 1 = Monday); Sunday if the browser can't say.
+const WEEK_START = (() => {
+  try {
+    const loc = new Intl.Locale(navigator.language || 'en-US'),
+      wi = loc.getWeekInfo ? loc.getWeekInfo() : loc.weekInfo;
+    return wi && wi.firstDay ? wi.firstDay % 7 : 0;
+  } catch (e) {
+    return 0;
+  }
+})();
 function drawCal(st) {
   const now = new Date();
   if (!calMonth) calMonth = { y: now.getFullYear(), m: now.getMonth() };
   const { y, m } = calMonth,
     days = new Date(y, m + 1, 0).getDate(),
-    lead = new Date(y, m, 1).getDay(),
+    lead = (new Date(y, m, 1).getDay() - WEEK_START + 7) % 7,
     t = todayK();
   const first = st.days[0] ? fromDk(st.days[0]) : now,
     minM = Math.min(first.getFullYear() * 12 + first.getMonth(), now.getFullYear() * 12 + now.getMonth() - 12);
   const idx = y * 12 + m,
     maxM = now.getFullYear() * 12 + now.getMonth();
   const title = new Date(y, m, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+  // weekday letters in the phone's language, starting on WEEK_START (January 4, 1970 was a Sunday)
+  let cells = [0, 1, 2, 3, 4, 5, 6]
+    .map(i => new Date(1970, 0, 4 + ((i + WEEK_START) % 7)).toLocaleDateString(undefined, { weekday: 'narrow' }))
     .map(w => `<div class="cal-wd" aria-hidden="true">${w}</div>`)
     .join('');
   for (let i = 0; i < lead; i++) cells += `<div></div>`;

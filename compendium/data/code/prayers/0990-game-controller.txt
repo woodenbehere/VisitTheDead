@@ -1,16 +1,42 @@
 /* Game controller: X next, Circle back, D-pad and right stick */
+let padPick = null; // the finish button chosen with the controller, waiting for ✕ to press it
 function padStep(dir) {
-  // controller: same as a swipe; at the end, the finish button
+  // controller: same as a swipe (dir 1 or -1). Once every prayer is said, the finish buttons:
+  // ✕ chooses At the grave (△ chooses From home), and ✕ again presses the chosen one; ○ un-chooses.
   const body = $('prayBody');
-  if (dir > 0 && ![...body.querySelectorAll('.next-slot')].some(sl => sl.innerHTML)) {
-    const f = body.querySelector('#finishBtn');
-    if (f && !f.disabled) f.click();
-    return;
+  const pick = id => {
+    body.querySelectorAll('.pad-pick').forEach(b => b.classList.remove('pad-pick'));
+    padPick = id;
+    const b = id && $(id);
+    if (!b) return;
+    b.classList.add('pad-pick');
+    b.scrollIntoView({ block: 'center' });
+    toast(
+      id === 'finVisit'
+        ? 'Press ✕ again to finish at the grave · △ for from home'
+        : 'Press ✕ again to finish from home · ○ to cancel'
+    );
+  };
+  const atEnd = ![...body.querySelectorAll('.next-slot')].some(sl => sl.innerHTML);
+  const fin = $('finVisit');
+  if (atEnd && fin && !fin.disabled) {
+    if (dir === 2) return pick('finHome');
+    if (dir > 0) {
+      if (padPick && $(padPick) && $(padPick).classList.contains('pad-pick')) {
+        const b = $(padPick);
+        pick(null);
+        b.click();
+      } else pick('finVisit');
+      return;
+    }
+    if (padPick) return pick(null);
   }
+  if (dir === 2) return;
+  padPick = null;
   stepBead(dir);
 }
 /* Game controller (PlayStation DualSense over Bluetooth, or any standard pad): ✕ = Amen, on to the next prayer
-   (just like a swipe left), and once every prayer is said it presses the finish button. D-pad → also goes on; ○ (Circle) or D-pad ← goes back one.
+   (just like a swipe left). Once every prayer is said, ✕ chooses At the grave (△ From home) and ✕ again presses it. D-pad → also goes on; ○ (Circle) or D-pad ← goes back one.
    Works only while the prayers are open with nothing on top of them, and never while typing in a box.
    ✕ also closes an achievement card. The right stick (or holding the D-pad up or down) scrolls whatever is too long for the screen.
    Browsers only see a controller after its first button press. */
@@ -65,7 +91,7 @@ function padStep(dir) {
       top = el && el.closest('.overlay,.lock');
     if (!top) return;
     if (top.id !== 'prayOverlay') {
-      if (dir > 0) {
+      if (dir === 1) {
         const ok = top.querySelector('#badgeOk,#achNewDone,#celebDone');
         if (ok) ok.click();
       }
@@ -133,6 +159,7 @@ function padStep(dir) {
       const hit = list => list.some(i => is[i] && !was[i]);
       if (hit(NEXT)) fire(1);
       else if (hit(BACK)) fire(-1);
+      else if (hit([3])) fire(2); // △: From home, at the end of the prayers
     }
     try {
       stick(y, dt);

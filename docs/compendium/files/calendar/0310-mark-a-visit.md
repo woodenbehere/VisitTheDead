@@ -21,10 +21,13 @@ For visits made without the prayers sheet: praying from a booklet at the grave, 
 **`setMarkKind(k)`** sets the two-way switch: **Visited the grave** or **Prayed from home**.
 
 @@ "$('markGo').onclick"
-**Mark it**:
+**Mark it**: at least one box must be ticked. Ticking a person and All the faithful departed records just the person: the visit's `ids` list the people, and an empty list means all the faithful departed.
 
-1. At least one box must be ticked.
-2. Ticking a person and All the faithful departed records just the person: the visit's `ids` list the people, and an empty list means all the faithful departed.
-3. Today's visit gets the current time; a past day's gets noon, so time-zone shifts can't move it to another day.
-4. The calendar moves to that month, the visit is saved ([[addVisit]]), and a toast prays for them.
-5. For a grave visit, **Edit this visit** opens straight after ([[openMem]]), so a photo can be taken while you're still at the grave. It can just be closed.
+If the same kind of visit for the same people is already marked that day, a [[confirmBox]] asks first: **Mark another** marks it anyway (two visits in one day are possible), **Cancel** goes back to the form. This stops a double tap, or marking a visit already recorded by finishing the prayers, from counting twice toward the achievements.
+
+@@ markIt
+**`markIt(ids)`** marks it:
+
+1. Today's visit gets the current time; a past day's gets noon, so time-zone shifts can't move it to another day.
+2. The calendar moves to that month, the visit is saved ([[addVisit]]), and a toast prays for them.
+3. For a grave visit, **Edit this visit** opens straight after ([[openMem]]), so a photo can be taken while you're still at the grave. It can just be closed.

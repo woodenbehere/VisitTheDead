@@ -26,8 +26,11 @@ Two ways to know which way is "forward":
 @@ "(function () {"
 Draws the compass ring's ticks once: every 30°, longer every 90°, and the **N**.
 
+@@ wakeLock
+**Keeping the screen on.** A phone that dims and locks mid-walk stops the GPS updates. **`keepAwake()`** asks the browser for a screen wake lock while this screen is open, where the browser supports it; quietly does nothing where it doesn't. The browser lets go of the lock whenever the app is hidden, so it's asked again on coming back, as long as the screen is still open.
+
 @@ openFind
-**`openFind(id)`** (only for a pinned grave): resets everything, shows the screen, starts the compass ([[startHeading]]), and starts following the GPS with the highest accuracy and no cached positions. The map is made once Leaflet loads, centred on the grave.
+**`openFind(id)`** (only for a pinned grave): resets everything, shows the screen, keeps it awake ([[keepAwake]]), starts the compass ([[startHeading]]), and starts following the GPS with the highest accuracy and no cached positions. The map is made once Leaflet loads, centred on the grave.
 
 @@ onFindFix
 **`onFindFix(p)`**: each new GPS position.
@@ -63,7 +66,7 @@ For the "Turn on the compass" link's timer.
 On an iPhone, the compass can only be turned on from a tap. If it's refused or missing, the arrow follows the way you walk.
 
 @@ closeFind
-**`closeFind()`** stops the GPS and the compass and closes the screen.
+**`closeFind()`** stops the GPS and the compass, closes the screen, and lets the screen sleep again.
 
 @@ "$('findClose')"
 

@@ -245,6 +245,11 @@ details[open] > summary::after {
   z-index: 150;
   max-width: calc(100% - 32px);
   text-align: center;
+  pointer-events: none; /* taps go through to whatever is underneath */
+}
+.toast.top {
+  bottom: auto;
+  top: calc(16px + env(safe-area-inset-top, 0px));
 }
 .fs-ctl {
   display: inline-flex;

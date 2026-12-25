@@ -6,8 +6,11 @@ shots: 390-light-10-calendar-day
 @@ ^
 **`calMonth`** is the month on show (`{ y, m }`), `null` until first drawn. [[openMark]] and editing a visit set it, so the calendar follows a visit to its month.
 
+@@ WEEK_START
+**`WEEK_START`**: the first day of the week, from the phone's language and region: 0 for Sunday (the United States), 1 for Monday (most of Europe). The browser's `Intl.Locale` week information says which; a browser without it gets Sunday.
+
 @@ drawCal
-**`drawCal(st)`** draws a month. It works out how many days it has and which weekday it starts on (`lead` blank cells first; weeks start on Sunday). How far back you can go: to the month of the first visit, or a year back, whichever is earlier. Forward: only to this month.
+**`drawCal(st)`** draws a month. It works out how many days it has and how many blank cells come before the 1st (`lead`), counting from [[WEEK_START]]. The weekday letters are written by the browser in the phone's language, starting from the same day (January 4, 1970 was a Sunday, so it's a handy fixed date to count from). How far back you can go: to the month of the first visit, or a year back, whichever is earlier. Forward: only to this month.
 
 @@ drawCal / for (let d = 1
 Each day is a button:

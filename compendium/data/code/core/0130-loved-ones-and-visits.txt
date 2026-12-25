@@ -60,9 +60,18 @@ async function removeVisit(id) {
   render();
   evalBadges(false);
 }
+// The day a date (a death or a birthday) is remembered in year y: February 29 falls on February 28 in other years.
+function annivIn(date, y) {
+  const md = date.slice(5),
+    leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  return `${y}-${md === '02-29' && !leap ? '02-28' : md}`;
+}
+// Is day k an anniversary of that date?
+function annivOn(date, k) {
+  return !!date && annivIn(date, +k.slice(0, 4)) === k;
+}
 function anniversaries(k) {
-  const md = k.slice(5);
-  return state.loved.filter(l => l.died && l.died.slice(5) === md);
+  return state.loved.filter(l => annivOn(l.died, k));
 }
 function stats() {
   const m = byDay(),

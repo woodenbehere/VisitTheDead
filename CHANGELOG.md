@@ -2,6 +2,27 @@
 
 Newest first. The version is the one in the footer and in `sw.js`.
 
+## v19 — 2026-12-25
+
+The 17 items on the compendium's review list:
+
+- **Privacy:** the coordinates field's examples now use a made-up spot out at sea, not a real town.
+- **Confirm boxes:** tapping outside one, or Escape, now acts as Cancel, so cancelling "Delete this visit?" that way brings Edit this visit back with your changes. Escape on Edit a loved one goes back to their page.
+- **Game controller:** at the end of the prayers, ✕ chooses At the grave (△ From home) and ✕ again finishes; ○ un-chooses.
+- **February 29:** remembered on February 28 in other years: the Today card, the calendar, Faithful Remembrance and Birthday Remembered.
+- **Faithful Each Week:** weeks counted in whole days, so daylight saving time no longer puts Sunday in the week before.
+- **Shared-grave links:** someone already in your list is filled in, not added twice; a link's dates, pin and notes are checked like a family file's.
+- **Family files:** a match on the name alone is left unticked with a note (it might be another relative of the same name); dates of birth must agree too; the same person twice in one file is listed once.
+- **Visit photos:** captioned with the visit's day; one added later says "added …".
+- **Backups:** built a photo at a time, with progress and the final size.
+- **Mark a visit:** asks before marking the same visit twice on one day.
+- **Calendar:** the week starts on the phone's own first day (Monday in much of Europe).
+- **Walk to the grave:** keeps the screen on while open, where the browser allows.
+- **Messages:** over an open sheet they appear at the top, and taps pass through them.
+- **Latin:** each text made for the app now says where it comes from (St. Gertrude's prayer exists only in English; the parents' prayers follow the Missal's form for both parents).
+- **Leftovers:** unused Rose Garden of Mary styles removed, comments updated; the layers button's icon is drawn in the page, so it shows offline; a sturdier iPhone and iPad check; the indulgence note mentions yearly extensions.
+- The browser bar's blue was left as it is: it matches the app's title and buttons.
+
 ## v18 — 2026-12-24
 
 - The Code Compendium, at `compendium/`: every file of the app explained, with chapters on the map and pinned graves, the prayers for the dead, and the visit calendar and photos, 14 live examples, screenshots with made-up sample graves, and a list of problems found (not yet fixed). It installs as its own app.

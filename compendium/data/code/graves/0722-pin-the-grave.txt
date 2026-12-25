@@ -40,7 +40,7 @@ function applyCoord() {
   const c = parseCoords(raw);
   if (!c) {
     $('pinStatus').innerHTML =
-      `<span class="err">Those coordinates couldn’t be read.</span> Put latitude first, then longitude, like 30.84712, -93.28851 or 30°50′49.6″N 93°17′18.6″W.`;
+      `<span class="err">Those coordinates couldn’t be read.</span> Put latitude first, then longitude, like 27.50012, -90.50034 or 27°30′00.4″N 90°30′01.2″W.`;
     return;
   }
   $('fCoord').blur();

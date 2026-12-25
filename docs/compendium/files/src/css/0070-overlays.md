@@ -13,5 +13,5 @@ shots: 390-light-9-edit-visit
 **`.dialog`**: the confirm box and other small pop-ups. **`.r-list`**: the lists in pop-ups (a calendar day's visits). **`.done-box`**: the finish box at the end of the prayers.
 
 @@ ".petal-fall {"
-**`.petal-fall`**: the petals of a celebration, falling and turning (`fall`). **`.toast`**: the short message at the bottom. **`.fs-ctl`**: the **a A** text-size buttons.
+**`.petal-fall`**: the petals of a celebration, falling and turning (`fall`). **`.toast`**: the short message at the bottom; `.top` puts it at the top over an open sheet, and taps always pass through it (`pointer-events: none`). **`.fs-ctl`**: the **a A** text-size buttons.
 

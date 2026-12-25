@@ -14,7 +14,7 @@ Everything stays on the phone unless you send it. There are three ways, each car
 
 ## One grave by link
 
-The message reads well on its own (the name, years, cemetery and plot, a Google Maps link to the exact spot), and ends with a link that adds the grave to someone's Visit the Dead in one tap. The person's details ride in the link after `#add=`, written as URL-safe Base64 ([[shareLoved]], [[checkHashImport]]).
+The message reads well on its own (the name, years, cemetery and plot, a Google Maps link to the exact spot), and ends with a link that adds the grave to someone's Visit the Dead in one tap. The person's details ride in the link after `#add=`, written as URL-safe Base64 ([[shareLoved]], [[checkHashImport]]). If the person is already in the other phone's list, the link only offers to fill in what's missing, the same as a family file.
 
 ## The family file
 
@@ -22,16 +22,16 @@ The message reads well on its own (the name, years, cemetery and plot, a Google 
 
 A small JSON file, `{ app: 'visit-the-dead-loved-ones', loved: [...] }`, with only the fields in [[LOVED_FIELDS]]: no ids, so the other phone gives each person its own. Notes *are* included, so it's worth a glance before sending ([[sharing/1200-share-loved-ones.js]]).
 
-On the other phone, **Add from a family file** lists the people. Someone already there is matched, and only what's missing is filled in: a pin, a headstone photo, the cemetery, the plot, the dates. Nothing already there is changed ([[findSame]], [[fillsFor]]).
+On the other phone, **Add from a family file** lists the people. Someone already there is matched, and only what's missing is filled in: a pin, a headstone photo, the cemetery, the plot, the dates. Nothing already there is changed ([[findSame]], [[fillsFor]]). A match on the name alone, with no dates or grave to compare, might be a different relative of the same name, so it's left unticked with a note ([[sureSame]]).
 
 ```try
 id: merge
 title: Matching people from a family file
 kind: rules
-show: findSame, fillsFor, sameName
+show: findSame, sureSame, fillsFor, datesAgree, samePin, sameName
 pull: hasPin, distM, validDay, filePin
 cut: state
-ideas: Make the match stricter: remove the second rule (the pin within 3 m) | Give the last Rose in the file the date `'2015-03-02'` and see her match instead
+ideas: Make the match stricter: in findSame, delete the samePin check at the end, and Joseph no longer matches Joe | Give the last Rose in the file the date `'2015-03-02'` and see her match instead | Give Joe Sample a date of death in the list and see the name-only match become sure
 ---
 var state = { loved: [
   { id: 'a', name: 'Rose Example', died: '2015-03-02', cemetery: 'Sample Memorial Gardens', photo: false },
@@ -42,8 +42,9 @@ const incoming = [
   { name: 'Joseph Sample', lat: 27.50021, lng: -90.50041, born: '1940-06-01' },
   { name: 'Clara Example', cemetery: 'Example Parish Cemetery' },
   { name: 'Rose Example', died: '1990-01-01' },
+  { name: 'Joe Sample', died: '1988-09-14' },
 ];
-table(incoming.map(p => { const m = findSame(p); return [p.name, m ? m.name : '(new person)', m ? fillsFor(m, p).join(', ') || 'nothing new' : 'added']; }), ['In the file', 'Matches', 'Fills in']);
+table(incoming.map(p => { const m = findSame(p); return [p.name, m ? m.name + (sureSame(m, p) ? '' : ' (name only: left unticked)') : '(new person)', m ? fillsFor(m, p).join(', ') || 'nothing new' : 'added']; }), ['In the file', 'Matches', 'Fills in']);
 ```
 
 Every field from a file is checked and trimmed before it's saved (dates must look like dates, names are cut to 120 characters), so a damaged or hand-edited file can't put odd values into the app.
@@ -52,4 +53,4 @@ Every field from a file is checked and trimmed before it's saved (dates must loo
 
 **Save a backup** writes one file, `visit-the-dead-backup-<date>.json`, with all of `state` and every photo turned into text ([[app/1300-backup-and-restore.js]]). **Restore a backup** says exactly what it will replace and asks first; it then replaces everything, photos included. A family file chosen by mistake is sent to **Add from a family file** instead, and a full backup chosen under **Add from a family file** offers only its people.
 
-With many photos, a backup can be large, since each photo is written out as text (about a third bigger than the photo itself). See [Optimizations & corrections](#/issues).
+With many photos a backup can be large, since each photo is written out as text (about a third bigger than the photo itself). It's built a photo at a time, so even a long album doesn't need the whole file in memory as one piece of text, and the toast says how big it came out.

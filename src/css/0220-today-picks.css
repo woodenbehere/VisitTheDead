@@ -1,5 +1,5 @@
 /* Pray-for tiles on the Today card */
-/* today card: loved-one picks (same as the four mystery picks) */
+/* today card: a tile for each loved one to pray for */
 .set-picks.lov {
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
 }

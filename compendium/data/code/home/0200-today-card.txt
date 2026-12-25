@@ -11,8 +11,8 @@ function drawToday(st) {
     .filter(l => l.died)
     .map(l => {
       const y = now.getFullYear();
-      let k = `${y}-${l.died.slice(5)}`;
-      if (k < t) k = `${y + 1}-${l.died.slice(5)}`;
+      let k = annivIn(l.died, y);
+      if (k < t) k = annivIn(l.died, y + 1);
       return { l, n: daysBetween(t, k) };
     })
     .filter(x => x.n > 0 && x.n <= 14)

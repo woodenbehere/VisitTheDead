@@ -7,10 +7,12 @@ Shown when **Language** is set to Latin. Blanks: `{ei}` (*ei* for one person, *e
 @@ ^
 **`PRAYERS_LA`** has the same entries as [[PRAYERS]]. Most are the Church's own Latin (*Requiem aeternam*, *Inclina*, *Absolve*, *Fidelium*, *Pater noster*, *Ave Maria*, *Salve Regina*, *Fidelium animae*).
 
-Three were **written for this app** and should be checked by someone who knows Latin:
+Three are **translations or adaptations made for this app**, each with a comment above it saying where it comes from:
 
-- `stGertrude`: the St. Gertrude prayer is known in English; this is a translation.
-- `parent.Father` and `parent.Mother`: the Missal's prayer is for both parents (*animabus patris et matris meae*); these singular forms were adapted from it.
-- `jmj`: *Iesu, Maria, Ioseph, vos amamus; salvate animas.*
+- `stGertrude`: the St. Gertrude prayer is known only in English (it's attributed to her, not found in her Latin writings), so there is no original to quote; this is a translation, checked against the English line by line.
+- `parent.Father` and `parent.Mother`: the Roman Missal's prayer is for both parents (*miserere clementer animabus patris et matris meae, eorumque peccata dimitte, meque eos … fac videre*); these put it into the singular (*animae patris mei*, *eius*, *eum*), as the English does.
+- `jmj`: *Iesu, Maria, Ioseph, vos amamus; salvate animas*, a rendering of the English.
+
+A Latin scholar's read is still welcome, but none of them is guesswork.
 
 The comment at the end marks the end of the part meant for editing the words.

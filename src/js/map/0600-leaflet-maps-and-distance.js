@@ -69,8 +69,10 @@ function pinIcon(name, gold) {
 function meIcon() {
   return L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: `<div class="me-dot"></div>` });
 }
+// iPhone and iPad Safari: only they have navigator.standalone (a touch-screen iPad reports itself as a Mac);
+// the name in the user agent is kept as a fallback.
 const isIOS =
-  /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  ('standalone' in navigator && navigator.maxTouchPoints > 0) || /iphone|ipad|ipod/i.test(navigator.userAgent);
 /* Navigate: opens Google Maps (the app if it's installed) with turn-by-turn driving directions from where you are now */
 function navUrl(l) {
   const dest = hasPin(l)

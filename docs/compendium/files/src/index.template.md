@@ -21,7 +21,7 @@ The page the app is built into. The build puts the stylesheets where it says `/*
 **The prayers sheet**: its header (title, the candles, the gear, ×), the settings pop-up, and `prayBody`, which [[drawPrayers]] fills.
 
 @@ "<div class="overlay" id="loOverlay""
-**The pop-ups**, each hidden until needed: a loved one's page, add or edit, walk to the grave, mark a visit, confirm, a calendar day, install steps, a reflection, share loved ones, add from a family file, a visit's memories, the photo viewer, and an achievement (above the rest, so it can appear over any of them).
+**The pop-ups**, each hidden until needed: a loved one's page, add or edit (its Coordinates field's placeholder and help line use a made-up spot out at sea as their example), walk to the grave, mark a visit, confirm, a calendar day, install steps, a reflection, share loved ones, add from a family file, a visit's memories, the photo viewer, and an achievement (above the rest, so it can appear over any of them).
 
 @@ "/*@@JS@@*/"
 The script goes here, at the end of the page, so every element it looks up already exists when it runs.

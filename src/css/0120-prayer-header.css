@@ -1,5 +1,5 @@
 /* Prayer sheet header */
-/* prayer sheet header: title and close; then the rosary (fills the line) and the settings gear */
+/* prayer sheet header: title and close; then the candles (they fill the line) and the settings gear */
 .pray-head {
   flex-wrap: nowrap;
   gap: 8px;

@@ -10,8 +10,13 @@ const PRAYERS_LA = {
     'Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra. Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen.',
   hailMary:
     'Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.',
+  // St. Gertrude's prayer is known only in English (attributed to her, not found in her Latin writings);
+  // this Latin is a translation made for the app, checked against the English line by line.
   stGertrude:
     'Pater aeterne, offero tibi pretiosissimum Sanguinem divini Filii tui Iesu, una cum Missis hodie per totum mundum celebratis, pro omnibus sanctis animabus in purgatorio, pro peccatoribus ubique, pro peccatoribus in Ecclesia universali, pro eis qui in domo mea et in familia mea sunt. Amen.',
+  // Roman Missal, Orationes pro defunctis: "Deus, qui nos patrem et matrem honorare praecepisti, miserere clementer
+  // animabus patris et matris meae, eorumque peccata dimitte, meque eos in aeternae claritatis gaudio fac videre."
+  // Put into the singular for one parent (animae patris mei / matris meae, eius, eum / eam), as the English is.
   parent: {
     Father:
       'Deus, qui nos patrem et matrem honorare praecepisti: miserere clementer animae patris mei, eiusque peccata dimitte; meque eum in aeternae claritatis gaudio fac videre. Per Christum Dominum nostrum. Amen.',
@@ -27,6 +32,7 @@ const PRAYERS_LA = {
   ],
   restOne: 'Anima eius et animae omnium fidelium defunctorum per misericordiam Dei requiescant in pace. Amen.',
   restAll: 'Fidelium animae per misericordiam Dei requiescant in pace. Amen.',
+  // A Latin rendering of the English ejaculation "Jesus, Mary, and Joseph, we love you; save souls".
   jmj: 'Iesu, Maria, Ioseph, vos amamus; salvate animas.',
 };
 /* ===================== end of editable section ===================== */

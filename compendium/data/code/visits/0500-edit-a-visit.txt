@@ -45,10 +45,14 @@ function openMem(id, back) {
 function memPhotoHtml(p, cap) {
   return `<button class="mem-ph" data-k="${esc(p.k)}" aria-label="Open photo${cap ? ', ' + esc(cap) : ''}"><img data-ph="${esc(p.k)}" alt="">${cap ? `<span class="cap">${esc(cap)}</span>` : ''}</button>`;
 }
+// A visit photo's caption: the time, if it was taken on the day of the visit; otherwise when it was added.
+function photoWhen(r, p) {
+  return dk(new Date(p.at)) === r.day ? fmtTime(p.at) : `added ${fmtShort(p.at)}`;
+}
 function drawMemGrid() {
   const r = state.visits.find(x => x.id === memId);
   if (!r) return;
-  $('memGrid').innerHTML = (r.photos || []).map(p => memPhotoHtml(p, fmtTime(p.at))).join('');
+  $('memGrid').innerHTML = (r.photos || []).map(p => memPhotoHtml(p, photoWhen(r, p))).join('');
   hydrate($('memGrid'));
 }
 async function addMemPhotos(files) {

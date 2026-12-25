@@ -37,8 +37,14 @@ Two kinds, both counted as "prayers offered":
 @@ removeVisit
 **`removeVisit(id)`** deletes a visit and its photos. If that visit was today's finished prayers for someone, the prayers sheet's progress for them is reset too ([[resetPrayerProgress]]), so the sheet doesn't show "Prayers offered" for a visit that no longer exists. Achievements are recounted quietly.
 
+@@ annivIn
+**`annivIn(date, y)`**: the day a date (a death or a birthday) is remembered in year `y`. It's the same month and day, except that February 29 falls on February 28 in years that aren't leap years, so someone who died on February 29 isn't forgotten three years in four.
+
+@@ annivOn
+**`annivOn(date, k)`**: is day `k` an anniversary of that date? False when there's no date.
+
 @@ anniversaries
-**`anniversaries(k)`**: the loved ones whose date of death falls on that day of the year. The Today card and the calendar's gold dots use it.
+**`anniversaries(k)`**: the loved ones whose date of death is remembered on that day ([[annivOn]]). The Today card and the calendar's gold dots use it.
 
 @@ stats
 **`stats()`**: the numbers in **Your Visits**.

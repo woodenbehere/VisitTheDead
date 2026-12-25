@@ -22,8 +22,11 @@ People who have since been removed from the app aren't in the list, but they're 
 @@ memPhotoHtml
 **`memPhotoHtml(p, cap)`**: a photo tile (filled in by [[hydrate]]), with a small caption.
 
+@@ photoWhen
+**`photoWhen(r, p)`**: a photo's caption. Taken on the day of the visit, it shows the time ("10:42 AM"); added on another day, it says so ("added Dec 23"), so a photo added at home a week later isn't mistaken for the visit's own day.
+
 @@ drawMemGrid
-**`drawMemGrid()`**: the visit's photos, each captioned with the time it was added.
+**`drawMemGrid()`**: the visit's photos, each with its caption ([[photoWhen]]).
 
 @@ addMemPhotos
 **`addMemPhotos(files)`**: each photo is shrunk ([[shrink]]), stored under a new `v:` key ([[PH]]), and added to the visit with the time. A photo that can't be read is skipped with a message. Then the counts, the loved one's page and the photo achievements update.

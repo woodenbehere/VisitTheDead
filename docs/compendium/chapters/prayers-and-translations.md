@@ -54,4 +54,4 @@ With **V. | R.** in the settings, the leader's lines or everyone's are shown in 
 
 !shot 390-light-7-prayers-latin | The prayers in Latin
 
-The Latin texts are the Church's own for the Missal prayers, the psalm, the Vulgate readings and the common prayers. A few were written for the app and **should be checked by someone who knows Latin**: the Latin of St. Gertrude's prayer, the singular forms of the parents' prayers, and *Iesu, Maria, Ioseph, vos amamus; salvate animas*. See [Optimizations & corrections](#/issues).
+The Latin texts are the Church's own for the Missal prayers, the psalm, the Vulgate readings and the common prayers. Three were made for the app, and the data file says where each comes from: St. Gertrude's prayer, known only in English, translated; the parents' prayer put into the singular from the Missal's form for both parents; and *Iesu, Maria, Ioseph, vos amamus; salvate animas*, a rendering of the English.

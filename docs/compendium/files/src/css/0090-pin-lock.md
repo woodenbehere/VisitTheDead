@@ -13,5 +13,5 @@ shots: 390-light-15-pin
 **Reflections**: the small star on a reflected day, the preview of a reflection, and the lined `notepad` text box.
 
 @@ ".hm-row {"
-**The rows of prayer icons** ([[hmRow]]): each icon (`.hm-rose`) is the outline, inside and centre of a drawing (`hp-o`, `hp-i`, `hp-c`); unlit it's grey, said (`on`) it's violet, a finished section `gold`. `pop` plays `hmpop`, a little bounce, when an icon is lit. `.hm-rose.gap` is left from Rose Garden and unused here.
+**The rows of prayer icons** ([[hmRow]]): each icon (`.hm-rose`) is the outline, inside and centre of a drawing (`hp-o`, `hp-i`, `hp-c`); unlit it's grey, said (`on`) it's violet, a finished section `gold`. `pop` plays `hmpop`, a little bounce, when an icon is lit.
 

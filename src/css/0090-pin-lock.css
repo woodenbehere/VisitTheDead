@@ -291,9 +291,6 @@ textarea.notepad {
   margin: 6px 0 10px;
   max-width: 600px;
 }
-.hm-rose.gap {
-  margin-left: 5px;
-}
 .hm-rose {
   flex: 1 1 0;
   min-width: 0;

@@ -62,7 +62,22 @@ $('markGo').onclick = () => {
     return;
   }
   const ids = boxes.map(b => b.value).filter(Boolean),
-    t = todayK();
+    key = [...ids].sort().join();
+  // the same kind of visit, for the same people, already marked that day?
+  const same = state.visits.find(v => v.day === markK && v.kind === markKind && [...v.ids].sort().join() === key);
+  if (!same) return markIt(ids);
+  hide('markOverlay');
+  confirmBox(
+    'Already marked',
+    `${markKind === 'visit' ? 'A grave visit' : 'Prayers from home'} for ${whoText(same)} ${markKind === 'visit' ? 'is' : 'are'} already marked ${markK === todayK() ? 'today' : 'on that day'}. Mark another one as well?`,
+    'Mark another',
+    () => markIt(ids),
+    () => show('markOverlay'),
+    'primary'
+  );
+};
+function markIt(ids) {
+  const t = todayK();
   let at;
   if (markK === t) at = new Date().toISOString();
   else {
@@ -82,4 +97,4 @@ $('markGo').onclick = () => {
       : 'Prayer marked. May they rest in peace.'
   );
   if (markKind === 'visit') setTimeout(() => openMem(r.id), badgeQueue.length ? 0 : 350);
-};
+}

@@ -15,7 +15,7 @@ A **visit** is one time you went to the grave, or prayed from home. Each is kept
 
 !shot 390-light-8-mark-visit | Mark a visit, for a made-up loved one
 
-A visit marked for a past day is stamped at noon that day, so a change of time zone can't move it to the day before. After marking a grave visit, **Edit this visit** opens at once, so a photo can be taken while you're still there.
+A visit marked for a past day is stamped at noon that day, so a change of time zone can't move it to the day before. If the same kind of visit for the same people is already marked that day, it asks before marking another. After marking a grave visit, **Edit this visit** opens at once, so a photo can be taken while you're still there.
 
 ## Editing and deleting
 
@@ -33,7 +33,7 @@ A visit marked for a past day is stamped at noon that day, so a change of time z
 | Gold star | A reflection was written |
 | Ring | Today |
 
-It goes back to the month of the first visit (or a year, whichever is earlier), and not past this month. Tapping a day lists its visits, each with **Edit**, and offers **Mark a visit** and **Reflection** for that day ([[drawCal]], [[openCalDay]]).
+Weeks start on the phone's own first day of the week, Sunday in the United States and Monday in much of Europe ([[WEEK_START]]). It goes back to the month of the first visit (or a year, whichever is earlier), and not past this month. Tapping a day lists its visits, each with **Edit**, and offers **Mark a visit** and **Reflection** for that day ([[drawCal]], [[openCalDay]]).
 
 ## Days in a row
 
@@ -59,4 +59,4 @@ table([['Days in a row', st.cur], ['Longest streak', st.longest], ['Grave visits
 
 ## Anniversaries
 
-A loved one's date of death, each year, is an **anniversary**: the Today card says "Remembering Rose" on the day and lists those coming up in the next two weeks, and the calendar shows a gold dot ([[anniversaries]]). Someone who died on February 29 has no anniversary in other years; see [Optimizations & corrections](#/issues).
+A loved one's date of death, each year, is an **anniversary**: the Today card says "Remembering Rose" on the day and lists those coming up in the next two weeks, and the calendar shows a gold dot ([[anniversaries]]). Someone who died on February 29 is remembered on February 28 in years that aren't leap years ([[annivIn]]).

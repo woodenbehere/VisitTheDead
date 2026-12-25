@@ -46,3 +46,8 @@
 .done-box .row2 .btn {
   flex: 1 1 150px;
 }
+/* the finish button chosen with a game controller, waiting for ✕ */
+.done-box .btn.pad-pick {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}

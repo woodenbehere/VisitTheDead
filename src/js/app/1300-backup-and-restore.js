@@ -1,27 +1,30 @@
 /* Save a backup and restore one (photos included) */
 $('exportBtn').onclick = async () => {
   toast('Preparing your backup…');
-  const photos = {};
+  // Built a photo at a time, so a long album never has to sit in memory as one huge piece of text.
+  let blob = new Blob(['{"app":"visit-the-dead","state":', JSON.stringify(state), ',"photos":{'], {
+      type: 'application/json',
+    }),
+    n = 0;
   try {
-    for (const k of await PH.keys()) {
+    const keys = await PH.keys();
+    for (const k of keys) {
       const b = await PH.get(k);
-      if (b) {
-        const d = await blobToData(b);
-        if (d) photos[k] = d;
-      }
+      const d = b && (await blobToData(b));
+      if (!d) continue;
+      blob = new Blob([blob, (n ? ',' : '') + JSON.stringify(k) + ':' + JSON.stringify(d)], {
+        type: 'application/json',
+      });
+      n++;
+      if (n % 25 === 0) toast(`Preparing your backup… ${n} of ${keys.length} photos`);
     }
   } catch (e) {}
-  const blob = new Blob([JSON.stringify({ app: 'visit-the-dead', state, photos })], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'visit-the-dead-backup-' + todayK() + '.json';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => {
-    URL.revokeObjectURL(a.href);
-    a.remove();
-  }, 800);
-  toast('Backup saved to your downloads');
+  blob = new Blob([blob, '}}'], { type: 'application/json' });
+  saveFile(blob, 'visit-the-dead-backup-' + todayK() + '.json');
+  const mb = blob.size / 1048576;
+  toast(
+    `Backup saved to your downloads${mb >= 1 ? ` (${mb.toFixed(mb < 10 ? 1 : 0)} MB, ${n} ${n === 1 ? 'photo' : 'photos'})` : ''}`
+  );
 };
 $('importBtn').onclick = () => $('importFile').click();
 $('importFile').onchange = e => {

@@ -26,4 +26,7 @@ The `#add=` part holds the person's details (name, sex, relationship, dates, cem
 It uses the phone's share sheet when there is one (text, email, WhatsApp…), or copies the message. Cancelling the share sheet does nothing. When the app is opened as a file rather than from the web, the link points to the published app.
 
 @@ checkHashImport
-**`checkHashImport()`** runs after the app unlocks. If the page was opened with `#add=…`, it removes that from the address (so a reload doesn't ask again), reads the details, and asks "Add Rose Example?" with the cemetery and whether the grave is pinned. **Add** creates a new loved one, checking each field (names and notes are cut to a sensible length; a pin is only taken if both numbers are there), then opens their page.
+**`checkHashImport()`** runs after the app unlocks. If the page was opened with `#add=…`, it removes that from the address (so a reload doesn't ask again) and reads the details into the same form a family file uses. Then it treats them the same way as **Add from a family file**:
+
+- **Already in your list** (a date or the grave agrees, [[sureSame]]): nothing new opens their page with a toast; otherwise a [[confirmBox]] offers to **Fill in** just what's missing ([[fillsFor]], [[fillLoved]]). Nothing you've entered is changed.
+- **Not yet**: "Add Rose Example?" with the cemetery and whether the grave is pinned; if someone of the same name is already in the list (with no dates to compare), it says this adds a separate person. **Add** makes the new loved one with every field checked and trimmed ([[newLovedFrom]]) and opens their page.

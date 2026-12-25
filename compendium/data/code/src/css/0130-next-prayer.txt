@@ -1,5 +1,5 @@
 /* Next prayer box */
-/* next prayer under the decade you're on */
+/* next prayer, under the section you're on */
 .prayer ol > li > .next-slot {
   margin-left: -22px;
 } /* span the full width, centred, not just the list's indent */

@@ -9,7 +9,10 @@ function photoInfo(k) {
   }
   for (const r of state.visits) {
     const p = (r.photos || []).find(p => p.k === k);
-    if (p) return { r, p, cap: `${whoText(r)} · ${fmtDate(p.at)}` };
+    if (p) {
+      const added = dk(new Date(p.at)) === r.day ? '' : ` · added ${fmtShort(p.at)}`;
+      return { r, p, cap: `${whoText(r)} · ${fmtDate(r.day + 'T12:00')}${added}` };
+    }
   }
   return { cap: '' };
 }

@@ -12,7 +12,7 @@ Three ways to pin the exact grave, which can be mixed: stand at the headstone an
 **`setEditPin(lat, lng, acc, fromTap, msg)`** moves the pin from a tap, a drag or typed coordinates, stopping any GPS search in progress, and says what happened.
 
 @@ applyCoord
-**`applyCoord()`**: **Set pin** (or Enter) reads the **Coordinates** field with [[parseCoords]]. Empty or unreadable text gets a clear message with two examples; good text moves the pin, zooms the map right in, and closes the phone's keyboard.
+**`applyCoord()`**: **Set pin** (or Enter) reads the **Coordinates** field with [[parseCoords]]. Empty or unreadable text gets a clear message with two examples (a made-up spot out at sea, also used in the field's placeholder and help line); good text moves the pin, zooms the map right in, and closes the phone's keyboard.
 
 @@ "$('coordBtn')"
 

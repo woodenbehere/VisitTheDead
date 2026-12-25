@@ -29,6 +29,22 @@ function fwd() {
     d += `<line class="tick" x1="0" y1="-92" x2="0" y2="${a % 90 ? -84 : -78}" transform="rotate(${a})"/>`;
   $('compassDial').innerHTML = d + `<text class="north" x="0" y="-64">N</text>`;
 })();
+// Keep the screen on while walking to the grave, where the browser allows. The browser lets go when the app is
+// hidden, so it's asked again on coming back (while this screen is still open).
+let wakeLock = null;
+async function keepAwake() {
+  try {
+    if (navigator.wakeLock && !wakeLock && !$('findOverlay').hidden) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => (wakeLock = null));
+    }
+  } catch (e) {
+    wakeLock = null;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) keepAwake();
+});
 function openFind(id) {
   const l = lovedById(id);
   if (!hasPin(l)) return;
@@ -41,6 +57,7 @@ function openFind(id) {
   $('findSub').textContent = 'Finding your location…';
   $('compass').classList.remove('here', 'ontrack');
   show('findOverlay');
+  keepAwake();
   startHeading();
   if (!geoOK()) {
     $('findSub').textContent = 'This browser can’t find your location.';
@@ -201,6 +218,8 @@ function closeFind() {
     }
   }
   hide('findOverlay');
+  if (wakeLock) wakeLock.release().catch(() => {});
+  wakeLock = null;
 }
 $('findClose').onclick = closeFind;
 $('findDirBtn').onclick = () => navigate(lovedById(findId));
