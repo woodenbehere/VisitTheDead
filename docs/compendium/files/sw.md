@@ -15,7 +15,7 @@ See [[pin-and-offline|The PIN, installing and working offline]].
 **Install**: save the core files and Leaflet, then take over at once (`skipWaiting`).
 
 @@ "self.addEventListener("activate""
-**Activate**: delete every cache except this version's and the map cache, and start handling the open pages.
+**Activate**: delete this app's own older caches (names starting `visitdead-`, checked by **`OWN_CACHE`**), keeping this version's and the map cache, and start handling the open pages. All the Parden Web Apps share one address, `woodenbehere.github.io`, and so one set of caches; clearing only its own means an update to this app no longer deletes the other apps' offline copies, or the Code Compendium's.
 
 @@ "let tileCount = 0;"
 **`trimTiles()`**: past 1,500 saved map pieces, the oldest are deleted down to 1,200, so the cache can't grow without end. It's checked every 50 new pieces.
