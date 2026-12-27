@@ -12,7 +12,7 @@ The page the app is built into. The build puts the stylesheets where it says `/*
 **The page itself**: the header (title, and the Install, lock and theme buttons), the switch between **Loved ones** and **Map** ([[setMode]]), and the cards. `only-loved` and `only-map` say which view each belongs to: Today, Your loved ones, the stats, the calendar; the map, the nearest graves; and the Achievements card in both. Most cards are empty `<section>`s with an id, for a draw function to fill.
 
 @@ "<footer class="site-foot">"
-**The footer**: Parden Web Apps, the version, Donate (Venmo) and the envelope (email), then Save a backup, Restore a backup, Share loved ones, Change PIN and Clear history.
+**The footer**: Parden Web Apps, the version, Donate (Venmo) and the envelope (email), then Save a backup, Restore a backup, Bring back missing photos, Set a PIN and Clear history.
 
 @@ "<div class="lock" id="lockScreen""
 **The lock screen**, over everything. Its note for previews that can't run the script is visible by default and hidden by the script.

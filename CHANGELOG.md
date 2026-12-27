@@ -2,6 +2,15 @@
 
 Newest first. The version is the one in the footer and in `sw.js`.
 
+## v20 — 2026-12-27
+
+Photos that stay put:
+
+- **Photos are kept in small pieces inside the database.** Chrome, Brave and other Chromium browsers keep any database entry over about 64 KB as a loose file beside the database; every photo was one, and those loose files are what went missing. v15's change didn't avoid it. Each photo is now stored in 32 KB pieces, which stay inside the database. Existing photos are moved over automatically a moment after the app opens.
+- **Bring back missing photos** (with the backup buttons): restores only the photos this phone has lost from a backup, keeping everything else, including visits and photos added since.
+- **The home page says how many photos aren't in a backup yet**, with a Save a backup button, until the next backup.
+- A damaged photo (a missing piece) shows as missing rather than broken.
+
 ## v19 — 2026-12-25
 
 The 17 items on the compendium's review list:

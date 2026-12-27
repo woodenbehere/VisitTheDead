@@ -34,7 +34,7 @@ The chapter [[sharing-and-backup|Sharing with family, and backups]] has a live e
 
 **`newLovedFrom(p)`**: a new loved one from a family file or a shared link, every field checked and trimmed: names to 120 characters, notes to 4,000, dates only if they look like dates, the pin only if both numbers are in range. So a damaged or hand-edited file or link can't put odd values into saved data.
 
-**`fillLoved(l, p, fill)`**: fills in the missing details on someone already in the list, the headstone photo included.
+**`fillLoved(l, p, fill)`**: fills in the missing details on someone already in the list, the headstone photo included (with `photoAt`, so it counts as not yet backed up).
 
 @@ openImpLoved
 **`openImpLoved(people, fromBackup)`**: the sheet. The same person twice in one file is listed once. New people are ticked; someone surely already in the list shows "Already in your list · adds the grave pin, birth date", or is greyed out if there's nothing new; a name-only match is unticked, with "Same name as someone in your list, with no dates to compare", and ticking it fills in theirs. A full backup gets an extra line: only its people are added; your visits and prayers aren't touched.

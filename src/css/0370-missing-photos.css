@@ -12,3 +12,12 @@
   text-align: center;
   padding: 4px;
 }
+/* "photos aren't in a backup yet" under the loved ones list */
+.backup-note {
+  margin-top: 10px;
+}
+.backup-note .link-btn {
+  display: inline;
+  padding: 0;
+  font-weight: 600;
+}

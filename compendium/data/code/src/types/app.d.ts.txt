@@ -26,6 +26,8 @@ interface LovedOne {
   pinnedAt?: string;
   /** true when a headstone photo is stored under "h:<id>" */
   photo: boolean;
+  /** When the headstone photo was added (ISO time; from v20), for the "not in a backup yet" count. */
+  photoAt?: string;
   createdAt: string;
 }
 

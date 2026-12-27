@@ -9,7 +9,7 @@ Everything stays on the phone. There is no account and no server; the app never 
 | Store | What's in it | Why there |
 |---|---|---|
 | `localStorage`, key `visitdead-data` | `state`: loved ones, visits, reflections, achievements | Small text, read at once when the app opens |
-| IndexedDB `visitdead-photos`, store `p` | Every photo, as bytes | Photos are far too big for localStorage, which holds a few megabytes in all |
+| IndexedDB `visitdead-photos`, store `p` | Every photo, in 32 KB pieces | Photos are far too big for localStorage, which holds a few megabytes in all |
 
 Settings each have their own small key: `visitdead-data-lang`, `-bible`, `-role`, `-fs` (text size), `-mode` (which view), `-layer` (satellite or map), `-rows` (today's prayer progress), `-sec` (gold sections), `-photos-missing`, plus `visitdead-theme` and `visitdead-pin`.
 
@@ -40,6 +40,8 @@ On opening, the saved text is read and merged over [[blankState]], so a field ad
 
 [[save]] writes the whole of `state` after each change. If the phone refuses (full storage), a toast says so.
 
-## Photos, and the v15 change
+## Photos, and the v15 and v20 changes
 
-Photos are first shrunk ([[shrink]]) to at most 1,600 pixels, a few hundred kilobytes. Until v15 they were stored as `Blob`s. Chromium browsers keep a stored `Blob` as a separate file beside the database, and after some updates those files went missing while the database still pointed at them: the "Photo missing" problem. Since v15 the bytes themselves are stored, as `{ t: type, b: ArrayBuffer }`, inside the database. [[migratePhotos]] moves old photos across once, and counts any already lost. See [[visit-photos|Photos of each visit]].
+Photos are first shrunk ([[shrink]]) to at most 1,600 pixels, a few hundred kilobytes. Until v15 they were stored as `Blob`s, and from v15 to v19 as one entry of bytes each. Either way, Chromium browsers (Chrome, Brave, Edge) keep any database entry over about 64 KB as a loose file beside the database, and after some updates or clean-ups those files went missing while the database still pointed at them: the "Photo missing" problem. Since v20 each photo is cut into 32 KB pieces, which stay inside the database itself ([[PH]]). [[migratePhotos]] moves older photos into pieces once, and counts any already lost.
+
+Lost photos can be brought back from any backup that has them, without replacing anything else ([[app/1305-bring-back-photos.js]]); the home page says how many photos aren't in a backup yet ([[unbackedPhotos]]).

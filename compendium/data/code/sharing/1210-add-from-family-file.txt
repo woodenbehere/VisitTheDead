@@ -72,6 +72,7 @@ async function fillLoved(l, p, fill) {
         const b = await (await fetch(p.photo)).blob();
         await PH.put('h:' + l.id, b);
         l.photo = true;
+        l.photoAt = new Date().toISOString();
       } catch (e) {}
     } else l[f] = String(p[f]).slice(0, 200);
   }
@@ -134,6 +135,7 @@ $('impLGo').onclick = async () => {
         const b = await (await fetch(p.photo)).blob();
         await PH.put('h:' + l.id, b);
         l.photo = true;
+        l.photoAt = new Date().toISOString();
       } catch (e) {}
     }
     state.loved.push(l);

@@ -82,10 +82,12 @@ try{if(!localStorage.getItem("visitdead-pin"))document.documentElement.classList
     <div style="display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center;margin-top:4px">
       <button class="link-btn" id="exportBtn">Save a backup</button>
       <button class="link-btn" id="importBtn">Restore a backup</button>
+      <button class="link-btn" id="photosBackBtn">Bring back missing photos</button>
       <button class="link-btn" id="changePinBtn">Set a PIN</button>
       <button class="link-btn" id="clearHistBtn" style="color:var(--rose)">Clear history</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <input type="file" id="lovedFile" accept=".json,application/json" hidden>
+      <input type="file" id="photosFile" accept=".json,application/json" hidden>
     </div></div>
 
   <footer class="site-foot">

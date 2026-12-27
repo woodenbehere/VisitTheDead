@@ -79,6 +79,7 @@ $('editSave').onclick = async () => {
     if (editPhoto) {
       await PH.put('h:' + l.id, editPhoto);
       l.photo = true;
+      l.photoAt = new Date().toISOString();
     } else if (editPhotoDel && l.photo) {
       await PH.del('h:' + l.id);
       l.photo = false;

@@ -28,5 +28,5 @@ The chosen photo is shrunk ([[shrink]], to 1400 px) and shown in the form. It is
 2. A new person gets an id and a creation date.
 3. Every field is copied from the form.
 4. **The pin**: if it's new or has moved, the time is recorded (`pinnedAt`, used by the pinning achievements); removing the pin removes all of it.
-5. **The photo**: a new one is stored under `h:` and the person marked as having one; a removed one is deleted.
+5. **The photo**: a new one is stored under `h:` and the person marked as having one, with the time (`photoAt`, for the backup note, [[unbackedPhotos]]); a removed one is deleted.
 6. Save, redraw the map's fit, check achievements, and open the person's page.

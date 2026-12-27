@@ -10,7 +10,7 @@ Everything stays on the phone unless you send it. There are three ways, each car
 | Made with | **Share with family** on a loved one's page | **Share loved ones** in the footer | **Save a backup** |
 | Holds | One person and the pin | The people you tick, their pins, optionally headstone photos | Everything: people, visits, reflections, achievements, every photo |
 | Not included | Photos, visits | Visits, prayers, reflections | n/a |
-| On the other phone | Tap the link: "Add Rose Example?" | **Add from a family file** | **Restore a backup** replaces everything, after asking |
+| On the other phone | Tap the link: "Add Rose Example?" | **Add from a family file** | **Restore a backup** replaces everything, after asking; **Bring back missing photos** takes only lost photos |
 
 ## One grave by link
 
@@ -54,3 +54,5 @@ Every field from a file is checked and trimmed before it's saved (dates must loo
 **Save a backup** writes one file, `visit-the-dead-backup-<date>.json`, with all of `state` and every photo turned into text ([[app/1300-backup-and-restore.js]]). **Restore a backup** says exactly what it will replace and asks first; it then replaces everything, photos included. A family file chosen by mistake is sent to **Add from a family file** instead, and a full backup chosen under **Add from a family file** offers only its people.
 
 With many photos a backup can be large, since each photo is written out as text (about a third bigger than the photo itself). It's built a photo at a time, so even a long album doesn't need the whole file in memory as one piece of text, and the toast says how big it came out.
+
+**Bring back missing photos** reads a backup and restores only the photos this phone has lost, keeping everything else, visits and photos added since included ([[app/1305-bring-back-photos.js]]). The home page shows how many photos aren't in a backup yet, until the next backup.

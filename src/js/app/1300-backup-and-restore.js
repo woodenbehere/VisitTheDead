@@ -21,6 +21,10 @@ $('exportBtn').onclick = async () => {
   } catch (e) {}
   blob = new Blob([blob, '}}'], { type: 'application/json' });
   saveFile(blob, 'visit-the-dead-backup-' + todayK() + '.json');
+  try {
+    localStorage.setItem(LS_KEY + '-backup-at', new Date().toISOString());
+  } catch (e) {}
+  render(); // the "photos not in a backup yet" note goes away
   const mb = blob.size / 1048576;
   toast(
     `Backup saved to your downloads${mb >= 1 ? ` (${mb.toFixed(mb < 10 ? 1 : 0)} MB, ${n} ${n === 1 ? 'photo' : 'photos'})` : ''}`
