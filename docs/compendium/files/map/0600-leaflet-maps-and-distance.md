@@ -30,7 +30,7 @@ Every map in the app (the Map view, a loved one's page, pinning a grave, walking
 Without Leaflet it writes a note instead: the map needs an internet connection the first time, but pins, distances and directions still work. The rest of the app checks for `null` and carries on.
 
 @@ pinIcon
-**`pinIcon(name, gold)`**: the grave pin: a teardrop with a small headstone and cross inside, violet (gold for the grave being edited or walked to), with the first name on a label above it when given.
+**`pinIcon(name, gold, count)`**: the grave pin: a teardrop with a small headstone and cross inside, violet (gold for the grave being edited or walked to), with the first name on a label above it when given. Several names, separated by line breaks, are stacked one per line, the label growing upward; with `count` of 2 or more, a gold badge on the pin says how many graves it stands for ([[pinGroups]]).
 
 @@ meIcon
 **`meIcon()`**: you, as a blue dot.

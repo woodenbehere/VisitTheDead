@@ -58,12 +58,14 @@ function makeMap(el, opts) {
   });
   return m;
 }
-function pinIcon(name, gold) {
+// A grave pin with its name above (several names, one per line, for a pin standing for several graves, with
+// `count` in a badge).
+function pinIcon(name, gold, count) {
   return L.divIcon({
     className: 'grave-pin',
     iconSize: [34, 44],
     iconAnchor: [17, 43],
-    html: `${name ? `<span class="gp-name">${esc(name)}</span>` : ''}<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17,43 C17,43 2,26 2,16 A15,15 0 0 1 32,16 C32,26 17,43 17,43Z" fill="${gold ? '#c9a24a' : '#6a4a8c'}" stroke="#fff" stroke-width="2"/><path d="M11,24 V15 C11,10.5 13.6,8.5 17,8.5 C20.4,8.5 23,10.5 23,15 V24Z" fill="#fffdf9"/><path d="M17,11.5 V20.5 M14,14.5 H20" stroke="${gold ? '#6f5418' : '#6a4a8c'}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    html: `${name ? `<span class="gp-name">${esc(name).replace(/\n/g, '<br>')}</span>` : ''}${count > 1 ? `<span class="gp-count">${count}</span>` : ''}<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17,43 C17,43 2,26 2,16 A15,15 0 0 1 32,16 C32,26 17,43 17,43Z" fill="${gold ? '#c9a24a' : '#6a4a8c'}" stroke="#fff" stroke-width="2"/><path d="M11,24 V15 C11,10.5 13.6,8.5 17,8.5 C20.4,8.5 23,10.5 23,15 V24Z" fill="#fffdf9"/><path d="M17,11.5 V20.5 M14,14.5 H20" stroke="${gold ? '#6f5418' : '#6a4a8c'}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   });
 }
 function meIcon() {

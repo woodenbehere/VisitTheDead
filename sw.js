@@ -1,6 +1,6 @@
 // Visit the Dead service worker: works offline after the first visit.
 // VERSION is bumped whenever index.html changes so phones pick up the update.
-const VERSION = "visitdead-v21";
+const VERSION = "visitdead-v22";
 /* All the Parden Web Apps share one address (woodenbehere.github.io), so they share one set of caches:
    clear only this app's own old caches, never another app's (or a compendium's). */
 const OWN_CACHE = k => k.startsWith('visitdead-');

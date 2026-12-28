@@ -34,7 +34,7 @@ The pin is saved as `lat` and `lng` in decimal degrees, with `acc` (the GPS accu
 
 ## Using the pins
 
-- **The Map view** ([[map/0620-map-mode.js]]) shows every pinned grave, each a small violet headstone with the first name above ([[pinIcon]]), and lists them by distance from you.
+- **The Map view** ([[map/0620-map-mode.js]]) shows every pinned grave, each a small violet headstone with the first name above ([[pinIcon]]), and lists them by distance from you. Zoomed out, pins that would cover each other are joined into one with every name stacked above it; tapping it zooms in until they separate, and graves side by side in one plot list their names to choose from ([[pinGroups]]).
 - **A loved one's page** has a small map of the grave.
 - **Navigate** opens Google Maps with driving directions from where you are to the exact grave, or to the cemetery by name when there's no pin ([[navUrl]]).
 - **Walk to the grave** takes you the last few hundred feet. See [[walking-to-the-grave|Walking to the grave]].

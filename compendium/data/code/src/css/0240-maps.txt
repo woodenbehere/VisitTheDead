@@ -51,16 +51,18 @@
 .grave-pin .gp-name {
   position: absolute;
   left: 50%;
-  top: -22px;
+  bottom: 46px; /* just above the pin, growing upward when several names are stacked */
   transform: translateX(-50%);
   white-space: nowrap;
+  text-align: center;
+  line-height: 16px;
   background: rgba(255, 253, 249, 0.94);
   color: #1f2433;
   font-family: var(--f-ui);
   font-size: 12px;
   font-weight: 600;
   padding: 1px 7px;
-  border-radius: 99px;
+  border-radius: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   pointer-events: none;
 }
@@ -114,4 +116,56 @@
   background-size: 24px 24px !important; /* Leaflet's stylesheet loads later and would otherwise win */
   background-repeat: no-repeat;
   background-position: center;
+}
+/* a pin standing for several graves: how many, in a gold badge */
+.grave-pin .gp-count {
+  position: absolute;
+  right: -9px;
+  top: -4px;
+  z-index: 1;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #2a1f05;
+  border: 2px solid #fff;
+  font-family: var(--f-ui);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+/* the list of graves side by side, too close to separate on the map */
+.pin-choose .leaflet-popup-content {
+  margin: 8px 6px;
+  min-width: 150px;
+}
+.pin-choose .pc-head {
+  font-family: var(--f-ui);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6f80;
+  padding: 0 10px 4px;
+}
+.pin-choose .pc-name {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: #45295f;
+  cursor: pointer;
+}
+.pin-choose .pc-name:hover,
+.pin-choose .pc-name:focus-visible {
+  background: #efe8f7;
 }

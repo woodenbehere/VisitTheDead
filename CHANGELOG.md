@@ -2,6 +2,11 @@
 
 Newest first. The version is the one in the footer and in `sw.js`.
 
+## v22 — 2026-12-28
+
+- **Every name shows on the map, however far out you zoom.** Pins that would cover each other are joined into one pin, with every name stacked above it and a gold badge saying how many. Zooming in splits them again.
+- **Tapping a joined pin** zooms in until its graves separate. Graves too close to ever separate (side by side in one plot) list their names instead; choosing one opens their page.
+
 ## v21 — 2026-12-27
 
 - An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
